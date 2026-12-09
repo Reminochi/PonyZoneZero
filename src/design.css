@@ -1,0 +1,95 @@
+/* Artwork from the project artist. Interface labels and controls are live HTML. */
+#signal-search {
+  background: url("./assets/scenes/signal-search-side-label.png") left center / auto 100% no-repeat,
+    url("./assets/scenes/signal-search-backdrop.png") center 35% / cover no-repeat #000;
+}
+
+.menu-screen {
+  --menu-art: url("./assets/scenes/menu-backdrop.png");
+  --scene-bottom: calc(100% - var(--scene-band));
+  background: linear-gradient(#000 var(--scene-band), transparent var(--scene-band) var(--scene-bottom), #000 var(--scene-bottom)),
+    var(--menu-art) center / cover no-repeat #000;
+}
+
+#card-event {
+  background: url("./assets/scenes/card-event-backdrop.png") center / cover no-repeat #0b1521;
+}
+
+/* Crop the full-screen sprite, then clip away the wallet panel behind each currency icon. */
+.currency-chrome {
+  aspect-ratio: 63 / 63;
+  background: url("./assets/ui/polychrome-sprite.png") 85.1373% 2.3599% / 3047.6190% 1714.2857% no-repeat;
+  clip-path: polygon(
+    96.8% 5.4%, 100.0% 7.9%, 100.0% 20.6%, 97.6% 24.6%,
+    92.7% 27.5%, 85.7% 38.1%, 81.7% 54.0%, 80.2% 66.7%,
+    80.2% 74.6%, 82.5% 80.2%, 80.5% 88.4%, 77.0% 92.4%,
+    72.1% 94.0%, 55.6% 91.7%, 36.5% 88.7%, 14.3% 84.1%,
+    8.9% 81.9%, 6.0% 76.2%, 6.0% 72.1%, 11.1% 57.1%,
+    17.0% 36.5%, 22.2% 23.0%, 27.5% 14.9%, 34.4% 11.1%,
+    58.7% 9.0%, 78.1% 7.0%
+  );
+}
+
+.currency-ticket {
+  aspect-ratio: 65 / 61;
+  background: url("./assets/ui/ticket-sprite.png") 97.6280% 2.6497% / 2953.8462% 1770.4918% no-repeat;
+  clip-path: polygon(
+    12.6% 47.5%, 13.1% 40.0%, 16.9% 31.6%, 23.1% 23.6%,
+    31.5% 14.8%, 38.5% 10.2%, 46.2% 6.1%, 58.2% 4.4%,
+    67.7% 5.4%, 76.0% 9.5%, 83.2% 15.7%, 90.0% 23.0%,
+    94.2% 32.0%, 97.2% 41.5%, 97.7% 51.1%, 94.9% 64.8%,
+    90.5% 73.0%, 88.2% 75.4%, 92.6% 77.9%, 92.8% 83.1%,
+    90.9% 90.3%, 89.5% 97.5%, 85.1% 95.4%, 78.5% 90.2%,
+    73.1% 90.2%, 65.1% 93.3%, 54.2% 94.4%, 43.1% 91.1%,
+    34.5% 85.9%, 28.6% 79.2%, 24.0% 69.3%, 18.3% 61.5%,
+    13.8% 55.2%
+  );
+}
+
+.purchase-card {
+  aspect-ratio: 444 / 555;
+  background: url("./assets/ui/ticket-purchase-panel.png") 82.3171% 50.2857% / 432.4324% 194.5946% no-repeat;
+}
+
+.back-link {
+  aspect-ratio: 103 / 71;
+  background: url("./assets/ui/back-button-sprite.png") 1.2658% 2.0813% / 1864.0777% 1521.1268% no-repeat;
+}
+
+.back-link:is(:hover, :focus-visible, :active) {
+  background-image: url("./assets/ui/back-button-active-sprite.png");
+}
+
+.banner-menu-icon[data-icon="collection"] {
+  aspect-ratio: 78 / 78;
+  background: url("./assets/ui/collection-icon-sprite.png") 0.9229% 1.4970% / 2461.5385% 1384.6154% no-repeat;
+}
+
+.banner-menu-icon[data-icon="shop"] {
+  aspect-ratio: 62 / 62;
+  background: url("./assets/ui/shop-icon-sprite.png") 3.8213% 97.5442% / 3096.7742% 1741.9355% no-repeat;
+}
+
+.boost-preview {
+  aspect-ratio: 307 / 167;
+  background: url("./assets/ui/boost-selector-frame.png") 97.4582% 72.0701% / 625.4072% 646.7066% no-repeat;
+}
+
+.rank-sticker[data-rank="S"] {
+  aspect-ratio: 64 / 63;
+  background: url("./assets/ui/s-rank-badge.png") 83.6746% 63.0285% / 3000.0000% 1714.2857% no-repeat;
+}
+
+.rank-sticker[data-rank="SSS"] {
+  aspect-ratio: 69 / 68;
+  background: url("./assets/ui/sss-rank-badge.png") 28.4171% 70.9486% / 2782.6087% 1588.2353% no-repeat;
+}
+
+.boost-trigger {
+  aspect-ratio: 57 / 60;
+  background: url("./assets/ui/boost-selector-button.png") 98.3360% 77.5490% / 3368.4211% 1800.0000% no-repeat;
+}
+
+.boost-trigger:is(:hover, :focus-visible, :active) {
+  background-image: url("./assets/ui/boost-selector-button-active.png");
+}

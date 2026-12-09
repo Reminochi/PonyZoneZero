@@ -6,8 +6,278 @@
     <title>Pony Zone Zero</title>
   </head>
   <body>
-    <main>
-      <h1>Pony Zone Zero</h1>
+    <main class="game-stage" data-screen="signal-search">
+      <header class="game-header">
+        <a class="game-button banner-menu-button menu-collection" href="#collection">
+          <span class="banner-menu-icon" data-icon="collection" aria-hidden="true"></span>
+          <span class="banner-menu-label">Collection</span>
+        </a>
+        <a class="back-link" href="#signal-search">
+          <span class="visually-hidden">Signal Search</span>
+        </a>
+        <div class="wallet" aria-label="Balances">
+          <span class="wallet-pill">
+            <span class="visually-hidden">Polychromes</span><strong id="header-polychromes">…</strong>
+            <span class="currency-icon currency-chrome" aria-hidden="true"></span>
+          </span>
+          <span class="wallet-pill">
+            <span class="visually-hidden">Tickets</span><strong id="tickets">…</strong>
+            <span class="currency-icon currency-ticket" aria-hidden="true"></span>
+          </span>
+        </div>
+      </header>
+      <p id="profile-error" role="alert" hidden></p>
+
+      <section class="screen" id="signal-search" aria-labelledby="banner-title">
+        <div class="banner-heading">
+          <h1 id="banner-title" tabindex="-1">Hollow Harmony</h1>
+          <p>Rate up for selected <strong class="rank-text" data-rank="SSS">SSS-Rank</strong><br> and <strong class="rank-text" data-rank="S">S-Rank</strong> Characters!</p>
+        </div>
+        <div class="banner-portrait">
+          <img id="target-portrait" width="960" height="1280" alt="" hidden>
+        </div>
+        <div class="target-nameplate" aria-live="polite" aria-atomic="true">
+          <span class="rank-sticker" data-rank="SSS" role="img" aria-label="SSS rank"></span>
+          <h2 id="target-name"></h2>
+          <dl class="target-traits">
+            <div class="target-attribute">
+              <dt class="visually-hidden">Attribute</dt>
+              <dd id="target-attribute"></dd>
+            </div>
+            <div class="target-specialty">
+              <dt class="visually-hidden">Specialty</dt>
+              <dd id="target-specialty"></dd>
+            </div>
+          </dl>
+        </div>
+        <button class="circle-button banner-arrow previous" id="previous-target" type="button" aria-label="Previous SSS target"><span class="chevron left" aria-hidden="true"></span></button>
+        <button class="circle-button banner-arrow next" id="next-target" type="button" aria-label="Next SSS target"><span class="chevron" aria-hidden="true"></span></button>
+
+        <div class="banner-options">
+          <div class="boost-section">
+            <span class="rank-sticker" data-rank="S" aria-hidden="true"></span>
+            <div class="boost-preview" aria-label="Boosted S targets">
+              <span id="first-boost-name"></span>
+              <span id="second-boost-name"></span>
+            </div>
+            <a class="boost-trigger" href="#boost-selection" aria-label="Choose boosted S targets"></a>
+          </div>
+          <div class="banner-pity">
+            <p class="event-progress">
+              <span><strong class="rank-text" data-rank="S">S-Rank</strong> or <strong class="rank-text" data-rank="SSS">SSS-Rank</strong> guaranteed in</span>
+              <strong class="counter-pill" id="event-counter">…</strong>
+            </p>
+            <p id="guarantee" hidden>Next card event guarantees your SSS target.</p>
+            <p id="save-status" role="status" hidden>Selection could not be saved in this browser.</p>
+          </div>
+        </div>
+
+        <footer class="banner-toolbar">
+          <a class="game-button banner-menu-button" href="#exchange">
+            <span class="banner-menu-icon" data-icon="shop" aria-hidden="true"></span>
+            <span class="banner-menu-label">Shop</span>
+          </a>
+          <a class="game-button banner-menu-button" href="#pull-details">Details</a>
+          <a class="game-button resume-link" id="resume-pull" href="#card-event" hidden>Resume pull</a>
+          <div class="pull-actions" role="group" aria-label="Spend tickets">
+            <button class="pull-button" type="button" id="pull-one" aria-label="Pull ×1" disabled>
+              <span class="pull-price"><span class="currency-icon currency-ticket" aria-hidden="true"></span>×1</span>
+              <span class="pull-label"><span><strong class="pull-emphasis">Single</strong> Signal Search</span></span>
+            </button>
+            <button class="pull-button" type="button" id="pull-ten" aria-label="Pull ×10" disabled>
+              <span class="pull-price"><span class="currency-icon currency-ticket" aria-hidden="true"></span>×10</span>
+              <span class="pull-label"><span><strong class="pull-emphasis">10</strong> Signal Searches</span></span>
+            </button>
+          </div>
+        </footer>
+      </section>
+
+      <section class="screen menu-screen" id="boost-selection" aria-labelledby="boost-heading" hidden>
+        <div class="boost-frame menu-frame" data-rank="S">
+          <header class="boost-heading">
+            <h2 id="boost-heading" tabindex="-1">Boosted S-Rank</h2>
+            <p>Choose two characters for a higher chance on S-Rank cards.</p>
+          </header>
+          <div class="boost-layout">
+            <section class="boost-lineup" aria-labelledby="boost-lineup-heading">
+              <div class="boost-lineup-heading">
+                <h3 id="boost-lineup-heading">Selected</h3>
+                <span class="boost-count" role="status" id="boost-count"></span>
+              </div>
+              <div class="boost-slots">
+                <button class="boost-slot" type="button" disabled><span></span><span aria-hidden="true"></span></button>
+                <button class="boost-slot" type="button" disabled><span></span><span aria-hidden="true"></span></button>
+              </div>
+              <p id="boost-hint"></p>
+            </section>
+            <ul class="boost-roster" id="boost-roster" aria-label="S-Rank roster" tabindex="-1"></ul>
+          </div>
+          <footer class="boost-actions">
+            <a class="game-button" href="#signal-search">Cancel</a>
+            <button class="game-button accent" id="confirm-boosts" type="button" disabled>Confirm</button>
+          </footer>
+        </div>
+      </section>
+
+      <section class="screen menu-screen details-screen" id="pull-details" aria-labelledby="details-heading" hidden>
+        <div class="details-frame">
+          <header class="details-header">
+            <h2 id="details-heading" tabindex="-1">Signal Search Details</h2>
+            <div class="details-nav" role="group" aria-label="Details sections">
+              <button class="game-button" type="button" id="description-tab" aria-pressed="true" aria-controls="details-description">Description</button>
+              <button class="game-button" type="button" id="history-tab" aria-pressed="false" aria-controls="details-history">Pull History</button>
+            </div>
+          </header>
+          <div class="details-body">
+            <section id="details-description" aria-label="Description">
+              <dl class="banner-metrics">
+                <div><dt>Featured SSS</dt><dd id="details-target"></dd></div>
+                <div><dt>Boosted S pair</dt><dd id="details-boosted"></dd></div>
+                <div><dt>Next event chance</dt><dd id="next-event-chance">…</dd></div>
+                <div><dt>SSS guarantee</dt><dd id="details-guarantee">…</dd></div>
+              </dl>
+              <div class="rule-columns">
+                <section class="detail-block">
+                  <h3>Event odds</h3>
+                  <p>Each pull costs one ticket. A ten-pull batch resolves in order. A pull without a card event gives one A-rank character.</p>
+                  <p id="pity-rule"></p>
+                </section>
+                <section class="detail-block">
+                  <h3>Card outcomes</h3>
+                  <p id="card-rule"></p>
+                  <p id="boost-rule"></p>
+                </section>
+              </div>
+              <section class="detail-block">
+                <h3>Characters by rank</h3>
+                <div id="details-roster" class="rank-list"></div>
+              </section>
+            </section>
+            <section id="details-history" aria-label="Pull History" hidden>
+              <p class="history-message" id="history-message" role="status">Loading pull history…</p>
+              <table class="history-table" aria-label="Completed pulls" hidden>
+                <thead><tr><th scope="col">Reward</th><th scope="col">Rank</th><th scope="col">SSS target</th><th scope="col">Time</th></tr></thead>
+                <tbody id="history-rows"></tbody>
+              </table>
+              <div class="history-pager" aria-label="History pages" hidden>
+                <button class="circle-button" type="button" id="history-previous" aria-label="Newer pulls" disabled><span class="chevron left" aria-hidden="true"></span></button>
+                <span id="history-page" role="status"></span>
+                <button class="circle-button" type="button" id="history-next" aria-label="Older pulls" disabled><span class="chevron" aria-hidden="true"></span></button>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen reveal-screen" id="card-event" aria-labelledby="card-heading" hidden>
+        <header class="reveal-heading">
+          <h2 id="card-heading" tabindex="-1">Tap to Reveal</h2>
+          <p id="card-instruction">Open both cards in either order.</p>
+        </header>
+        <div class="event-cards">
+          <button class="pony-card reveal-card" type="button" id="left-card"></button>
+          <button class="pony-card reveal-card" type="button" id="right-card"></button>
+        </div>
+        <div class="reveal-actions">
+          <button class="game-button accent" type="button" id="advance-cards" hidden>Next</button>
+          <button class="game-button" type="button" id="skip-cards">Skip</button>
+        </div>
+      </section>
+
+      <section class="screen results" id="pull-results" aria-labelledby="results-heading" hidden>
+        <article class="featured-reward" id="featured-reward">
+          <img id="reward-art" alt="" hidden>
+          <p class="reward-rank" id="featured-rank"></p>
+          <div class="featured-caption">
+            <h2 id="results-heading" tabindex="-1">Character Obtained!</h2>
+            <p id="featured-name"></p>
+            <details class="batch-rewards" id="batch-rewards">
+              <summary class="game-button" id="batch-label"></summary>
+              <ol id="reward-list"></ol>
+            </details>
+          </div>
+        </article>
+        <footer class="reward-toolbar">
+          <button class="game-button accent" type="button" id="continue">Continue</button>
+        </footer>
+      </section>
+
+      <section class="screen menu-screen" id="collection" aria-labelledby="collection-heading" hidden>
+        <h2 class="visually-hidden" id="collection-heading" tabindex="-1">Collection</h2>
+        <div class="side-menu collection-menu" role="group" aria-label="Filter by rank">
+          <button class="game-button rail-button" type="button" data-collection-rank="SSS" aria-pressed="false">SSS-Rank</button>
+          <button class="game-button rail-button" type="button" data-collection-rank="S" aria-pressed="false">S-Rank</button>
+          <button class="game-button rail-button" type="button" data-collection-rank="A" aria-pressed="false">A-Rank</button>
+        </div>
+        <div class="collection-frame menu-frame">
+          <div class="collection-status" role="group" aria-label="Filter by collection status">
+            <button class="status-pill" type="button" data-collection-status="obtained" aria-pressed="false">Obtained</button>
+            <button class="status-pill" type="button" data-collection-status="locked" aria-pressed="false">Not Obtained</button>
+          </div>
+          <button class="circle-button collection-arrow" type="button" id="collection-previous" aria-label="Previous page" disabled><span class="chevron left" aria-hidden="true"></span></button>
+          <ul id="collection-list" class="collection-list"></ul>
+          <p id="collection-empty" hidden>No characters match these filters.</p>
+          <button class="circle-button collection-arrow" type="button" id="collection-next" aria-label="Next page" disabled><span class="chevron" aria-hidden="true"></span></button>
+          <div class="collection-summary" role="status">
+            <span id="collection-count"></span>
+            <span id="collection-page"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen menu-screen" id="exchange" aria-labelledby="exchange-heading" hidden>
+        <nav class="side-menu shop-menu" aria-label="Shop">
+          <a class="game-button rail-button" href="#memory-match" aria-label="Polychromes — Memory Match">Polychromes</a>
+          <a class="game-button rail-button" href="#exchange" aria-label="Encrypted Master Tape — Exchange" aria-current="page">Encrypted Master Tape</a>
+        </nav>
+        <div class="exchange-frame menu-frame">
+          <div class="exchange-copy">
+            <h2 id="exchange-heading" tabindex="-1">Exchange</h2>
+            <p>Polychromes for Encrypted Master Tapes!</p>
+            <div class="exchange-controls">
+              <div class="exchange-rate" id="ticket-rate" role="img" aria-label="Ticket exchange rate">
+                <span class="currency-icon currency-ticket" aria-hidden="true"></span><span>×1</span>
+                <span>=</span><span class="currency-icon currency-chrome" aria-hidden="true"></span><span id="unit-price"></span>
+              </div>
+              <div class="exchange-quantity">
+                <div class="exchange-quantity-line">
+                  <label for="purchase-quantity">Tapes to buy</label>
+                  <output id="purchase-amount" for="purchase-quantity" aria-live="off">×0</output>
+                </div>
+                <input type="range" id="purchase-quantity" min="0" max="0" step="1" value="0" aria-describedby="purchase-limit" disabled>
+                <div class="exchange-quantity-line">
+                  <span id="purchase-limit">Max 0</span>
+                  <span class="purchase-cost">
+                    <span class="currency-icon currency-chrome" aria-hidden="true"></span><span id="purchase-cost">0</span>
+                    <span class="visually-hidden">Polychromes</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="purchase-card">
+            <button class="game-button accent" id="buy-tickets" type="button" disabled>Buy</button>
+          </div>
+          <p id="exchange-status" role="status" hidden></p>
+        </div>
+      </section>
+
+      <section class="screen menu-screen" id="memory-match" aria-labelledby="memory-heading" hidden>
+        <nav class="side-menu shop-menu" aria-label="Shop">
+          <a class="game-button rail-button" href="#memory-match" aria-label="Polychromes — Memory Match" aria-current="page">Polychromes</a>
+          <a class="game-button rail-button" href="#exchange" aria-label="Encrypted Master Tape — Exchange">Encrypted Master Tape</a>
+        </nav>
+        <div class="exchange-frame menu-frame memory-frame">
+          <h2 id="memory-heading" tabindex="-1">Memory Match</h2>
+          <p id="memory-instructions"></p>
+          <p id="memory-status" role="status"></p>
+          <div class="memory-grid" id="memory-grid" aria-label="Memory cards" role="group"></div>
+          <div class="panel-actions">
+            <button class="game-button accent" type="button" id="new-round">Shuffle cards</button>
+            <button class="game-button accent" type="button" id="retry-payout" hidden>Retry reward</button>
+          </div>
+        </div>
+      </section>
     </main>
     <script type="module" src="/src/main.js"></script>
   </body>

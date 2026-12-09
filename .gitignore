@@ -2,3 +2,8 @@ node_modules/
 dist/
 npm-debug.log*
 ~$*.docx
+
+# Local artwork exports and course references
+/Characters/
+/Images-refernces/
+/gendev-quizes-design.docx

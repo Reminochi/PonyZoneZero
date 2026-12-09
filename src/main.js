@@ -1,1 +1,142 @@
+import { characterById, sssTargets } from './characters.js'
+import { bannerStorageKey, loadBannerSelection, saveBannerSelection } from './banner-storage.js'
+import { setupBoostSelection } from './boost-selection.js'
+import { characterArt } from './character-art.js'
+import { setupDetails } from './details.js'
+import { setupMemoryMatch } from './memory-match.js'
+import { setupPlayerArea } from './player-area.js'
+import { loadProfile } from './profile.js'
+import { setupPullPanel } from './pull-panel.js'
+import './design.css'
 import './style.css'
+
+const stage = document.querySelector('.game-stage')
+const screens = [...document.querySelectorAll('.screen')]
+const pullScreens = ['card-event', 'pull-results']
+const name = document.querySelector('#target-name')
+const attribute = document.querySelector('#target-attribute')
+const specialty = document.querySelector('#target-specialty')
+const portrait = document.querySelector('#target-portrait')
+const previous = document.querySelector('#previous-target')
+const next = document.querySelector('#next-target')
+const saveStatus = document.querySelector('#save-status')
+const boostTrigger = document.querySelector('.boost-trigger')
+const boostNames = [document.querySelector('#first-boost-name'), document.querySelector('#second-boost-name')]
+
+let targetIndex = 0
+let boostIds
+let pullScreen
+
+function showScreen() {
+  const requested = location.hash.slice(1)
+  if (pullScreens.includes(requested) && pullScreen === undefined) return
+  const screen = pullScreens.includes(requested)
+    ? pullScreen ?? 'signal-search'
+    : screens.find(panel => panel.id === requested)?.id ?? 'signal-search'
+  if (requested && requested !== screen) history.replaceState(null, '', `#${screen}`)
+  if (screen === stage.dataset.screen) return
+  const previousScreen = document.getElementById(stage.dataset.screen)
+  for (const details of previousScreen.querySelectorAll('details[open]')) details.open = false
+  for (const panel of screens) panel.hidden = panel.id !== screen
+  stage.dataset.screen = screen
+  if (screen === 'pull-details') details.open()
+  if (screen === 'boost-selection') openBoostSelection(boostIds)
+  if (screen === 'signal-search' && previousScreen.id === 'boost-selection') {
+    boostTrigger.focus()
+    return
+  }
+  const heading = document.getElementById(document.getElementById(screen).getAttribute('aria-labelledby'))
+  heading.focus({ preventScroll: true })
+  window.scrollTo(0, 0)
+}
+
+function showPullScreen() {
+  history.replaceState(null, '', `#${pullScreen ?? 'signal-search'}`)
+  showScreen()
+  if (pullScreen === 'card-event') document.querySelector('#card-heading').focus()
+  if (!pullScreen) previous.focus()
+}
+
+function saveSelection() {
+  saveStatus.hidden = saveBannerSelection(sssTargets[targetIndex].id, boostIds)
+}
+
+function renderTarget() {
+  const target = sssTargets[targetIndex]
+  const art = characterArt(target.id, 'portrait')
+  name.textContent = target.name
+  attribute.textContent = target.attribute
+  attribute.dataset.attribute = target.attribute
+  specialty.textContent = target.specialty
+  portrait.hidden = !art
+  if (art) portrait.src = art
+}
+
+function moveTarget(offset) {
+  targetIndex = (targetIndex + offset + sssTargets.length) % sssTargets.length
+  renderTarget()
+  saveSelection()
+}
+
+function renderBoostNames() {
+  for (const [index, id] of boostIds.entries()) {
+    boostNames[index].textContent = characterById.get(id).name
+  }
+}
+
+function restoreSelection() {
+  const saved = loadBannerSelection()
+  targetIndex = saved.targetIndex
+  boostIds = saved.boostIds
+  renderBoostNames()
+  renderTarget()
+}
+
+const openBoostSelection = setupBoostSelection(selectedIds => {
+  boostIds = selectedIds
+  renderBoostNames()
+  saveSelection()
+  location.replace('#signal-search')
+})
+
+window.addEventListener('storage', event => {
+  if (event.key === bannerStorageKey || event.key === null) restoreSelection()
+})
+
+previous.addEventListener('click', () => moveTarget(-1))
+next.addEventListener('click', () => moveTarget(1))
+restoreSelection()
+const profileError = document.querySelector('#profile-error')
+
+function getSelection() {
+  return { targetId: sssTargets[targetIndex].id, boostIds }
+}
+
+const details = setupDetails(getSelection)
+const renderPulls = setupPullPanel(getSelection, updateProfile, showPullScreen)
+const renderPlayerArea = setupPlayerArea(updateProfile)
+setupMemoryMatch(updateProfile)
+
+async function updateProfile(action) {
+  let profile
+  try {
+    profile = await action()
+  } catch (error) {
+    profileError.textContent = error.name === 'UpgradeBlocked'
+      ? error.message
+      : 'Could not access your saved game. Try again or reload the page.'
+    profileError.hidden = false
+    return
+  }
+  profileError.hidden = true
+  pullScreen = renderPulls(profile)
+  renderPlayerArea(profile)
+  details.render(profile)
+  showScreen()
+  return profile
+}
+
+window.addEventListener('focus', () => updateProfile(loadProfile))
+window.addEventListener('hashchange', showScreen)
+showScreen()
+updateProfile(loadProfile)
