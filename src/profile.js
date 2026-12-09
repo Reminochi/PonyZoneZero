@@ -59,6 +59,7 @@ async function accessProfile(change, stores = [storeName]) {
       }
       profile.polychromes ??= 0
       try {
+        restoreReveal(profile)
         if (change && change(profile, transaction)) store.put(profile, 'player')
       } catch (error) {
         transaction.abort()
@@ -86,45 +87,69 @@ export function spendTickets(count, selection) {
     profile.batchNumber++
     profile.pending = results
     profile.pendingDetails = { targetId: selection.targetId, playedAt: Date.now() }
-    profile.revealIndex = 0
-    profile.openCards = 0
+    setReveal(profile, 0)
     return true
   })
 }
 
-export function pendingEventIndex(profile) {
-  return profile.pending?.findIndex((result, index) =>
-    result.cards && index >= (profile.revealIndex ?? 0)
-  ) ?? -1
+function setReveal(profile, index) {
+  const reward = profile.pending[index]
+  const phase = reward?.cards ? 'cards' : reward ? 'splash' : 'summary'
+  profile.reveal = { index, phase, openCards: 0 }
 }
 
-export function updateReveal(batchNumber, eventIndex, action) {
+function restoreReveal(profile) {
+  if (!profile.pending || profile.reveal) return
+  // Earlier saves only tracked the next card event and its open cards.
+  const eventIndex = profile.pending.findIndex((result, index) =>
+    result.cards && index >= (profile.revealIndex ?? 0)
+  )
+  setReveal(profile, eventIndex < 0 ? profile.pending.length : eventIndex)
+  if (eventIndex >= 0) profile.reveal.openCards = profile.openCards ?? 0
+  delete profile.revealIndex
+  delete profile.openCards
+}
+
+export function unrevealedPulls({ pending, reveal }) {
+  if (!pending) return []
+  const firstHidden = reveal.index + (reveal.phase === 'splash' ? 1 : 0)
+  return pending.slice(firstHidden)
+}
+
+export function updateReveal(batchNumber, expected, action) {
   return accessProfile(profile => {
-    if (profile.batchNumber !== batchNumber || pendingEventIndex(profile) !== eventIndex) return false
-    if (eventIndex < 0) return false
-    if (action === 'skip') {
-      profile.revealIndex = profile.pending.length
-    } else if (action === 'next') {
-      if (profile.openCards !== 3) return false
-      profile.revealIndex = eventIndex + 1
+    if (!profile.pending || profile.batchNumber !== batchNumber) return false
+    const reveal = profile.reveal
+    if (reveal.index !== expected.index || reveal.phase !== expected.phase || reveal.phase === 'summary') return false
+
+    if (action === 'skip' && profile.pending.length > 1) {
+      setReveal(profile, profile.pending.length)
+    } else if (reveal.phase === 'cards') {
+      if (action === 'next' || action === 'skip') {
+        if (action === 'next' && reveal.openCards !== 3) return false
+        reveal.phase = 'splash'
+      } else {
+        if (action !== 0 && action !== 1) return false
+        reveal.openCards |= 1 << action
+      }
     } else {
-      profile.openCards = (profile.openCards ?? 0) | (1 << action)
-      return true
+      if (action !== 'next') return false
+      setReveal(profile, reveal.index + 1)
     }
-    profile.openCards = 0
     return true
   })
 }
 
 export function finishReveal(batchNumber) {
   return accessProfile((profile, transaction) => {
-    if (!profile.pending || profile.batchNumber !== batchNumber || pendingEventIndex(profile) >= 0) return false
+    if (!profile.pending || profile.batchNumber !== batchNumber || profile.reveal.phase !== 'summary') return false
     const log = transaction.objectStore(historyStore)
     for (const { rewardId, rank } of profile.pending) {
       log.add({ rewardId, rank, ...profile.pendingDetails })
     }
     profile.pending = null
     delete profile.pendingDetails
+    delete profile.reveal
     return true
   }, [storeName, historyStore])
 }

@@ -1,5 +1,5 @@
 import { aTargets, characterById, sTargets, sssTargets } from './characters.js'
-import { loadPullHistory, pendingEventIndex } from './profile.js'
+import { loadPullHistory, unrevealedPulls } from './profile.js'
 import { basePercent, boostedShare, eventChance, hardPity, increasePerPull, softPity, sssPairChance } from './pulls.js'
 
 const historyPageSize = 8
@@ -104,7 +104,7 @@ export function setupDetails(getSelection) {
 
   function render(profile) {
     const { misses, guaranteedSSS } = profile.progress
-    const hiddenCards = pendingEventIndex(profile) >= 0
+    const hiddenCards = unrevealedPulls(profile).some(result => result.cards)
     const remaining = hardPity - misses
     document.querySelector('#next-event-chance').textContent = hiddenCards
       ? 'Reveal in progress'

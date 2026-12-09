@@ -22,7 +22,7 @@ npm run preview
 ## How to play
 
 1. **Signal Search.** Use the arrows to choose an SSS target. Open the three-dot menu, pick two different boosted S ponies, and choose **Confirm**. A new profile starts with ten tickets. Each pull costs one ticket.
-2. **Reveal.** An ordinary pull awards an A pony. A card event always contains at least one SSS card. Open the cards in either order, or choose **Skip reveal** to go straight to the rewards.
+2. **Reveal.** An ordinary pull awards an A pony. A card event always contains at least one SSS card. Open the cards in either order to reveal the reward. Use **Continue** to move through each reward in order. In a ten-pull batch, **Skip** opens the results grid. **Confirm** returns to the banner after a single card or the full grid.
 3. **Collection.** The first copy unlocks an entry. Duplicates increase its copy count. Filter by rank or collection status, and use the arrows to page through the roster. Select an active filter again to clear it.
 4. **Bangboo Memory Match and Exchange.** Open Shop, pick Polychromes, and choose **Start**. Match the six card emblems to earn 2,400 Polychromes. Pick Encrypted Master Tape to return to Exchange. Use the slider to choose how many tapes to buy at 160 Polychromes each, then choose **Buy**.
 
@@ -33,7 +33,7 @@ npm run preview
 
 Without an active SSS guarantee, the two outcomes each have a 50% chance. The card event starts at a 0.6% chance per pull, increases from pull 75, and is guaranteed on pull 90. Every card event resets that counter. Both the counter and the SSS guarantee carry across banner changes.
 
-Open **Details** for banner rules, next-pull odds, and each character’s attribute and specialty. The **Pull History** section lists completed pulls with the reward, rank, selected SSS target, and time. Continuing from a ten-pull result records ten entries. Older pulls that were completed before the history feature are unavailable.
+Open **Details** for banner rules, next-pull odds, and each character’s attribute and specialty. The **Pull History** section lists completed pulls with the reward, rank, selected SSS target, and time. Confirming the results records one entry per pull. Older pulls that were completed before the history feature are unavailable.
 
 ## Project structure
 
@@ -46,7 +46,7 @@ Open **Details** for banner rules, next-pull odds, and each character’s attrib
 | `src/banner-storage.js` | Banner choices saved in localStorage |
 | `src/memory-match.js` | Shuffled board, pair matching, and the round reward |
 
-The game uses HTML, CSS, vanilla JavaScript, and Vite. Progress is saved in the current browser. Reloading during a card event restores the same pair and its open cards. A Memory Match board starts fresh after a reload, and completed payouts stay in the wallet.
+The game uses HTML, CSS, vanilla JavaScript, and Vite. Progress is saved in the current browser. Reloading during a pull resumes the current reveal, including any open cards. A Memory Match board starts fresh after a reload, and completed payouts stay in the wallet.
 
 The playable roster contains five SSS targets, 31 S ponies, and 15 A ponies. Miyabi currently has a portrait and splash illustration.
 

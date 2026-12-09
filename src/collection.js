@@ -1,5 +1,5 @@
 import { legacyRoster, roster } from './characters.js'
-import { pendingEventIndex } from './profile.js'
+import { unrevealedPulls } from './profile.js'
 import { createCardFace } from './pony-card.js'
 
 const pageSize = 2
@@ -22,9 +22,7 @@ export function setupCollection() {
     if (!savedProfile) return
     profile = savedProfile
     const copies = { ...profile.copies }
-    if (pendingEventIndex(profile) >= 0) {
-      for (const { rewardId } of profile.pending) copies[rewardId]--
-    }
+    for (const { rewardId } of unrevealedPulls(profile)) copies[rewardId]--
     const ownedLegacy = legacyRoster.filter(pony => copies[pony.id] > 0)
     const ranked = [...roster, ...ownedLegacy].filter(pony => !rankFilter || pony.rank === rankFilter)
     const obtained = ranked.filter(pony => copies[pony.id] > 0).length

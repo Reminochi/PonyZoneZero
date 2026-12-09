@@ -78,7 +78,7 @@
             <span class="banner-menu-label">Shop</span>
           </a>
           <a class="game-button banner-menu-button" href="#pull-details">Details</a>
-          <a class="game-button resume-link" id="resume-pull" href="#card-event" hidden>Resume pull</a>
+          <a class="game-button resume-link" id="resume-pull" href="#pull-reward" hidden>Resume pull</a>
           <div class="pull-actions" role="group" aria-label="Spend tickets">
             <button class="pull-button" type="button" id="pull-one" aria-label="Pull ×1" disabled>
               <span class="pull-price"><span class="currency-icon currency-ticket" aria-hidden="true"></span>×1</span>
@@ -172,33 +172,41 @@
       <section class="screen reveal-screen" id="card-event" aria-labelledby="card-heading" hidden>
         <header class="reveal-heading">
           <h2 id="card-heading" tabindex="-1">Tap to Reveal</h2>
-          <p id="card-instruction">Open both cards in either order.</p>
+          <p id="card-instruction"></p>
         </header>
         <div class="event-cards">
           <button class="pony-card reveal-card" type="button" id="left-card"></button>
           <button class="pony-card reveal-card" type="button" id="right-card"></button>
         </div>
         <div class="reveal-actions">
-          <button class="game-button accent" type="button" id="advance-cards" hidden>Next</button>
           <button class="game-button" type="button" id="skip-cards">Skip</button>
+          <button class="game-button accent" type="button" id="advance-cards" hidden>Continue</button>
         </div>
       </section>
 
-      <section class="screen results" id="pull-results" aria-labelledby="results-heading" hidden>
+      <section class="screen results" id="pull-reward" aria-labelledby="reward-heading" hidden>
         <article class="featured-reward" id="featured-reward">
           <img id="reward-art" alt="" hidden>
           <p class="reward-rank" id="featured-rank"></p>
           <div class="featured-caption">
-            <h2 id="results-heading" tabindex="-1">Character Obtained!</h2>
+            <p class="splash-progress" id="splash-progress" hidden></p>
+            <h2 id="reward-heading" tabindex="-1" aria-describedby="featured-name splash-progress">Character Obtained!</h2>
             <p id="featured-name"></p>
-            <details class="batch-rewards" id="batch-rewards">
-              <summary class="game-button" id="batch-label"></summary>
-              <ol id="reward-list"></ol>
-            </details>
           </div>
         </article>
         <footer class="reward-toolbar">
+          <button class="game-button" type="button" id="skip-rewards" aria-label="Skip to results" hidden>Skip</button>
           <button class="game-button accent" type="button" id="continue">Continue</button>
+        </footer>
+      </section>
+
+      <section class="screen results results-summary" id="pull-results" aria-labelledby="results-heading" hidden>
+        <div class="results-panel">
+          <h2 id="results-heading" tabindex="-1">Signal Search Results</h2>
+          <ol class="reward-grid" id="reward-list" role="list" aria-label="Rewards in pull order"></ol>
+        </div>
+        <footer class="reward-toolbar">
+          <button class="game-button accent" type="button" id="confirm-rewards">Confirm</button>
         </footer>
       </section>
 

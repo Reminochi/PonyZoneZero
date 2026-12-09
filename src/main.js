@@ -12,7 +12,7 @@ import './style.css'
 
 const stage = document.querySelector('.game-stage')
 const screens = [...document.querySelectorAll('.screen')]
-const pullScreens = ['card-event', 'pull-results']
+const pullScreens = ['card-event', 'pull-reward', 'pull-results']
 const name = document.querySelector('#target-name')
 const attribute = document.querySelector('#target-attribute')
 const specialty = document.querySelector('#target-specialty')
@@ -53,8 +53,12 @@ function showScreen() {
 function showPullScreen() {
   history.replaceState(null, '', `#${pullScreen ?? 'signal-search'}`)
   showScreen()
-  if (pullScreen === 'card-event') document.querySelector('#card-heading').focus()
-  if (!pullScreen) previous.focus()
+  if (pullScreen) {
+    const panel = document.getElementById(pullScreen)
+    document.getElementById(panel.getAttribute('aria-labelledby')).focus({ preventScroll: true })
+  } else {
+    previous.focus()
+  }
 }
 
 function saveSelection() {

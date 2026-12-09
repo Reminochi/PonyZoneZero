@@ -3,7 +3,7 @@ import { characterArt } from './character-art.js'
 export function createCardFace(pony, copies = 0, subtitle) {
   const face = document.createElement('span')
   face.className = 'pony-face'
-  const portrait = characterArt(pony.id, 'portrait')
+  const portrait = characterArt(pony.id, 'portrait') ?? characterArt(pony.id, 'splash')
   if (portrait) {
     const image = document.createElement('img')
     image.src = portrait
