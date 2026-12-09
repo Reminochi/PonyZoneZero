@@ -93,3 +93,25 @@
 .boost-trigger:is(:hover, :focus-visible, :active) {
   background-image: url("./assets/ui/boost-selector-button-active.png");
 }
+
+/* The mascot and card sides are regions of the artist's reference exports. */
+.memory-mascot {
+  aspect-ratio: 191 / 185;
+  background: url("./assets/ui/memory-match-sprite.jpg") 30.6536% 13.1844% / 1005.2356% 583.7838% no-repeat;
+  clip-path: polygon(
+    0 100%, 4% 89%, 6% 75%, 9% 63%, 15% 52%, 22% 45%, 30% 40%,
+    27% 33%, 27% 25%, 31% 16%, 36% 8%, 42% 3%, 47% 0, 50% 1%, 52% 4%,
+    51% 9%, 47% 17%, 44% 26%, 44% 34%, 49% 35%, 57% 37%, 60% 31%,
+    67% 23%, 75% 16%, 83% 11%, 90% 9%, 96% 10%, 99% 13%, 99% 18%,
+    95% 23%, 89% 28%, 82% 33%, 77% 39%, 74% 44%, 76% 49%, 80% 55%,
+    83% 63%, 84% 75%, 85% 100%
+  );
+}
+
+.memory-card-back {
+  background: #302d30 url("./assets/ui/memory-match-sprite.jpg") 32.6590% 35.9777% / 1010.5263% 583.7838% no-repeat;
+}
+
+.memory-card-face {
+  background: #302d30 url("./assets/ui/memory-card-face-sprite.png") 35.6808% 40.1588% / 165.1376% 376.7661% no-repeat;
+}

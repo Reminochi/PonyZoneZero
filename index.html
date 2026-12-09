@@ -267,14 +267,33 @@
           <a class="game-button rail-button" href="#memory-match" aria-label="Polychromes — Memory Match" aria-current="page">Polychromes</a>
           <a class="game-button rail-button" href="#exchange" aria-label="Encrypted Master Tape — Exchange">Encrypted Master Tape</a>
         </nav>
-        <div class="exchange-frame menu-frame memory-frame">
-          <h2 id="memory-heading" tabindex="-1">Memory Match</h2>
-          <p id="memory-instructions"></p>
-          <p id="memory-status" role="status"></p>
-          <div class="memory-grid" id="memory-grid" aria-label="Memory cards" role="group"></div>
-          <div class="panel-actions">
-            <button class="game-button accent" type="button" id="new-round">Shuffle cards</button>
-            <button class="game-button accent" type="button" id="retry-payout" hidden>Retry reward</button>
+        <div class="memory-frame menu-frame">
+          <header class="memory-header">
+            <span class="memory-mascot" aria-hidden="true"></span>
+            <h2 id="memory-heading" tabindex="-1"><span>Bangboo</span> Memory Match</h2>
+            <p>Find pairs to earn Polychromes!</p>
+          </header>
+          <div class="memory-board">
+            <div class="memory-field">
+              <div class="memory-grid" id="memory-grid" aria-label="Memory cards" role="group"></div>
+            </div>
+            <div class="memory-controls">
+              <section class="memory-reward" aria-labelledby="memory-reward-heading">
+                <h3 id="memory-reward-heading">Rewards</h3>
+                <div class="memory-reward-body">
+                  <p class="memory-prize">
+                    <span class="currency-icon currency-chrome" aria-hidden="true"></span>
+                    <strong id="memory-prize"></strong><span class="visually-hidden"> Polychromes</span>
+                  </p>
+                  <p class="memory-earned">Earned <strong id="memory-earned">0</strong></p>
+                </div>
+              </section>
+              <div class="memory-actions">
+                <p id="memory-status" role="status"></p>
+                <button class="game-button accent" type="button" id="new-round">Start</button>
+                <button class="game-button accent" type="button" id="retry-payout" hidden>Retry reward</button>
+              </div>
+            </div>
           </div>
         </div>
       </section>

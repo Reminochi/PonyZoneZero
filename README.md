@@ -24,7 +24,7 @@ npm run preview
 1. **Signal Search.** Use the arrows to choose an SSS target. Open the three-dot menu, pick two different boosted S ponies, and choose **Confirm**. A new profile starts with ten tickets. Each pull costs one ticket.
 2. **Reveal.** An ordinary pull awards an A pony. A card event always contains at least one SSS card. Open the cards in either order, or choose **Skip reveal** to go straight to the rewards.
 3. **Collection.** The first copy unlocks an entry. Duplicates increase its copy count. Filter by rank or collection status, and use the arrows to page through the roster. Select an active filter again to clear it.
-4. **Memory Match and Exchange.** Open Shop, then pick Polychromes to play Memory Match. Find all six pairs to earn 2,400 Polychromes. Pick Encrypted Master Tape to return to Exchange. Use the slider to choose how many tapes to buy at 160 Polychromes each, then choose **Buy**.
+4. **Bangboo Memory Match and Exchange.** Open Shop, pick Polychromes, and choose **Start**. Match the six card emblems to earn 2,400 Polychromes. Pick Encrypted Master Tape to return to Exchange. Use the slider to choose how many tapes to buy at 160 Polychromes each, then choose **Buy**.
 
 | Card pair | Reward | Next card event |
 | --- | --- | --- |
