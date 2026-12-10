@@ -1491,39 +1491,8 @@ details[open] > .circle-button,
 .memory-card-back, .memory-card-face { backface-visibility: hidden; }
 .memory-card-face, .memory-card:not([data-state="hidden"]) .memory-card-art { transform: rotateY(180deg); }
 
-.memory-emblem {
-  position: absolute;
-  inset: 9% 9% auto auto;
-  display: grid;
-  place-items: center;
-  width: 29%;
-  aspect-ratio: 1;
-  border: 2px solid var(--emblem-color);
-  border-radius: 50%;
-  background: #111014;
-  color: var(--emblem-color);
-  font: 800 clamp(.75rem, calc(1.63 * var(--stage-unit)), 2rem) / 1 "Segoe UI Symbol", sans-serif;
-}
-
 .memory-card[data-state="miss"] .memory-card-face::before { box-shadow: inset 0 0 0 3px #ff7367; }
 .memory-card[data-state="matched"] .memory-card-face::before { box-shadow: inset 0 0 0 3px var(--yellow); }
-
-.memory-card[data-state="matched"] .memory-card-face::after {
-  position: absolute;
-  inset: auto auto 8% 8%;
-  display: grid;
-  place-items: center;
-  width: 20%;
-  aspect-ratio: 1;
-  border: 1px solid #170f0a;
-  border-radius: 50%;
-  background: var(--yellow);
-  color: var(--ink);
-  font-size: clamp(.72rem, calc(1.37 * var(--stage-unit)), 1.45rem);
-  font-weight: 800;
-  line-height: 1;
-  content: "✓";
-}
 
 @media (prefers-reduced-motion: no-preference) {
   .memory-card-art { transition: transform .3s cubic-bezier(.42, 0, .28, 1); }

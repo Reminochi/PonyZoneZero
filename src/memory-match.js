@@ -6,14 +6,7 @@ const bangbooArt = Object.values(import.meta.glob('../bangboo/*.png', {
   query: '?url',
 }))
 
-const symbols = [
-  { name: 'Star', glyph: '✦', color: '#ffd653' },
-  { name: 'Moon', glyph: '☾', color: '#cfb9ff' },
-  { name: 'Diamond', glyph: '◆', color: '#81dfff' },
-  { name: 'Flower', glyph: '✿', color: '#ffafd9' },
-  { name: 'Bolt', glyph: 'ϟ', color: '#aee676' },
-  { name: 'Heart', glyph: '♥', color: '#ff856c' },
-]
+const pairCount = Math.min(6, bangbooArt.length)
 
 function shuffle(items) {
   for (let index = items.length - 1; index > 0; index--) {
@@ -26,8 +19,8 @@ function shuffle(items) {
 }
 
 function shuffleDeck() {
-  const portraits = shuffle([...bangbooArt])
-  const pairs = symbols.map((symbol, index) => ({ ...symbol, portrait: portraits[index] }))
+  const pairs = shuffle([...bangbooArt]).slice(0, pairCount)
+    .map((portrait, index) => ({ portrait, name: `Bangboo ${index + 1}` }))
   return shuffle([...pairs, ...pairs])
 }
 
@@ -49,12 +42,11 @@ export function setupMemoryMatch(updateProfile, sounds) {
   let rewardDue = false
 
   function renderBoard() {
-    cards = Array.from({ length: symbols.length * 2 }, (_, index) => {
+    cards = Array.from({ length: pairCount * 2 }, (_, index) => {
       const button = document.createElement('button')
       const art = document.createElement('span')
       const back = document.createElement('span')
       const face = document.createElement('span')
-      const emblem = document.createElement('span')
       const pair = deck?.[index]
       button.type = 'button'
       button.className = 'memory-card'
@@ -63,13 +55,7 @@ export function setupMemoryMatch(updateProfile, sounds) {
       art.setAttribute('aria-hidden', 'true')
       back.className = 'memory-card-back'
       face.className = 'memory-card-face'
-      emblem.className = 'memory-emblem'
-      if (pair) {
-        if (pair.portrait) face.style.setProperty('--memory-card-image', `url("${pair.portrait}")`)
-        emblem.textContent = pair.glyph
-        emblem.style.setProperty('--emblem-color', pair.color)
-      }
-      face.append(emblem)
+      if (pair) face.style.setProperty('--memory-card-image', `url("${pair.portrait}")`)
       art.append(back, face)
       button.append(art)
       button.addEventListener('click', () => flip(index))
@@ -130,8 +116,8 @@ export function setupMemoryMatch(updateProfile, sounds) {
       setCard(previous, 'matched')
       setCard(index, 'matched')
       matched++
-      status.textContent = `${matched} / ${symbols.length} pairs found`
-      if (matched === symbols.length) {
+      status.textContent = `${matched} / ${pairCount} pairs found`
+      if (matched === pairCount) {
         rewardDue = true
         payReward()
       } else sounds.play('memoryMatch', cueDelay)
@@ -156,7 +142,7 @@ export function setupMemoryMatch(updateProfile, sounds) {
     matched = 0
     earned.textContent = '0'
     earned.classList.remove('is-paid')
-    status.textContent = `0 / ${symbols.length} pairs found`
+    status.textContent = `0 / ${pairCount} pairs found`
     restart.textContent = 'Restart'
     renderBoard()
     cards[0].focus()
