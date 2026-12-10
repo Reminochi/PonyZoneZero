@@ -283,6 +283,7 @@
         <nav class="side-menu shop-menu" aria-label="Shop">
           <a class="game-button rail-button" href="#memory-match" aria-label="Polychromes — Memory Match">Polychromes</a>
           <a class="game-button rail-button" href="#exchange" aria-label="Encrypted Master Tape — Exchange" aria-current="page">Encrypted Master Tape</a>
+          <a class="game-button rail-button" href="#roulette">Prize Roulette</a>
         </nav>
         <div class="exchange-frame menu-frame">
           <div class="exchange-copy">
@@ -321,6 +322,7 @@
         <nav class="side-menu shop-menu" aria-label="Shop">
           <a class="game-button rail-button" href="#memory-match" aria-label="Polychromes — Memory Match" aria-current="page">Polychromes</a>
           <a class="game-button rail-button" href="#exchange" aria-label="Encrypted Master Tape — Exchange">Encrypted Master Tape</a>
+          <a class="game-button rail-button" href="#roulette">Prize Roulette</a>
         </nav>
         <div class="memory-frame menu-frame">
           <header class="memory-header">
@@ -348,6 +350,33 @@
                 <button class="game-button accent" type="button" id="new-round">Start</button>
                 <button class="game-button accent" type="button" id="retry-payout" hidden>Retry reward</button>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen menu-screen" id="roulette" aria-labelledby="roulette-heading" hidden>
+        <nav class="side-menu shop-menu" aria-label="Shop">
+          <a class="game-button rail-button" href="#memory-match" aria-label="Polychromes — Memory Match">Polychromes</a>
+          <a class="game-button rail-button" href="#exchange" aria-label="Encrypted Master Tape — Exchange">Encrypted Master Tape</a>
+          <a class="game-button rail-button" href="#roulette" aria-current="page">Prize Roulette</a>
+        </nav>
+        <div class="roulette-frame menu-frame">
+          <header class="roulette-header">
+            <h2 id="roulette-heading" tabindex="-1"><span>Prize</span> Roulette</h2>
+            <p>Spin for a chance to win up to 1,500 Polychromes.</p>
+          </header>
+          <div class="roulette-board">
+            <ol class="roulette-grid" id="roulette-grid" role="list" aria-label="Prize chances"></ol>
+            <div class="roulette-controls">
+              <div class="roulette-receipt">
+                <h3>Last spin</h3>
+                <p id="roulette-result" role="status">No spin yet.</p>
+              </div>
+              <button class="game-button accent" id="roulette-spin" type="button" aria-describedby="roulette-availability" disabled>
+                Spin <span class="roulette-cost"><span class="currency-icon currency-chrome" aria-hidden="true"></span><span id="roulette-cost"></span><span class="visually-hidden"> Polychromes</span></span>
+              </button>
+              <p id="roulette-availability" hidden></p>
             </div>
           </div>
         </div>

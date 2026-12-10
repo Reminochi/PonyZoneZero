@@ -1,4 +1,5 @@
 import { resolvePulls } from './pulls.js'
+import { drawRoulettePrize, rouletteCost, roulettePrizes } from './roulette-prizes.js'
 
 const storeName = 'profiles'
 const historyStore = 'pullHistory'
@@ -224,4 +225,16 @@ export function rewardMemoryMatch() {
     profile.polychromes += memoryReward
     return true
   })
+}
+
+export async function spinRoulette() {
+  let prizeIndex
+  const profile = await accessProfile(profile => {
+    if (profile.polychromes < rouletteCost) return false
+    prizeIndex = drawRoulettePrize()
+    profile.polychromes += roulettePrizes[prizeIndex].amount - rouletteCost
+    profile.lastRoulettePrize = prizeIndex
+    return true
+  })
+  return { profile, prizeIndex }
 }

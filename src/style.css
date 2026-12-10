@@ -219,6 +219,18 @@ details[open] > .circle-button,
 
 .wallet .currency-icon { width: clamp(25px, calc(3.24 * var(--stage-unit)), 62px); }
 
+.game-stage[data-screen="roulette"]:has(#roulette[data-spinning]) #header-polychromes {
+  position: relative;
+  visibility: hidden;
+}
+
+.game-stage[data-screen="roulette"]:has(#roulette[data-spinning]) #header-polychromes::after {
+  position: absolute;
+  inset-inline-end: 0;
+  visibility: visible;
+  content: "…";
+}
+
 .banner-heading {
   position: absolute;
   top: 19.44%;
@@ -1291,7 +1303,7 @@ details[open] > .circle-button,
 
 #exchange-status.exchange-success { color: var(--yellow); }
 
-.memory-frame {
+.memory-frame, .roulette-frame {
   --yellow: #ffd653;
   inset: 15.63% 8.23% 15.46% 27.55%;
   display: grid;
@@ -1300,15 +1312,13 @@ details[open] > .circle-button,
   background: #110c10;
 }
 
-.memory-header {
-  --mascot-width: clamp(60px, calc(9.85 * var(--stage-unit)), 190px);
+.memory-header, .roulette-header {
   position: relative;
   display: grid;
   align-content: center;
   gap: .24em;
   min-height: clamp(70px, calc(7 * var(--stage-unit)), 136px);
   padding: clamp(8px, calc(.76 * var(--stage-unit)), 16px) clamp(8px, var(--stage-unit), 20px);
-  padding-inline-start: calc(var(--mascot-width) + .45rem);
   border-radius: inherit;
   border-end-start-radius: 0;
   border-end-end-radius: 0;
@@ -1316,28 +1326,35 @@ details[open] > .circle-button,
   background: repeating-conic-gradient(#161217 0% 25%, #2c272d 0% 50%) 50% / 9px 9px;
 }
 
+.memory-header {
+  --mascot-width: clamp(60px, calc(9.85 * var(--stage-unit)), 190px);
+  padding-inline-start: calc(var(--mascot-width) + .45rem);
+}
+
+.roulette-header { padding-inline: clamp(16px, calc(1.9 * var(--stage-unit)), 37px); }
+
 .memory-mascot {
   position: absolute;
   inset: auto auto 0 0;
   width: var(--mascot-width);
 }
 
-.memory-header h2 {
+:is(.memory-header, .roulette-header) h2 {
   font-size: clamp(1.05rem, calc(2.87 * var(--stage-unit)), 3.45rem);
   line-height: 1.03;
   text-transform: uppercase;
 }
 
-.memory-header h2 span { color: var(--yellow); }
+:is(.memory-header, .roulette-header) h2 span { color: var(--yellow); }
 
-.memory-header p {
+:is(.memory-header, .roulette-header) p {
   font-size: clamp(.72rem, calc(1.42 * var(--stage-unit)), 1.7rem);
   font-weight: 700;
   letter-spacing: .025em;
   line-height: 1.2;
 }
 
-.memory-board {
+.memory-board, .roulette-board {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
   min-height: 0;
@@ -1532,6 +1549,92 @@ details[open] > .circle-button,
   font-size: clamp(.95rem, calc(2.78 * var(--stage-unit)), 3.3rem);
   text-transform: uppercase;
 }
+
+.roulette-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: clamp(4px, calc(.63 * var(--stage-unit)), 12px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.roulette-prize {
+  --prize-border: #615764;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: .24em;
+  min-height: 0;
+  padding: clamp(5px, calc(.66 * var(--stage-unit)), 13px) .2em;
+  border: 2px solid var(--prize-border);
+  border-radius: clamp(8px, calc(.85 * var(--stage-unit)), 16px);
+  background: repeating-linear-gradient(135deg, #222026 0 6px, #28252c 6px 9px);
+  box-shadow: inset 0 0 0 2px #0b090d;
+  color: #fff;
+  font-size: clamp(.78rem, calc(1.68 * var(--stage-unit)), 2rem);
+}
+
+.roulette-prize[data-tier="rare"] { --prize-border: #78a9d1; }
+.roulette-prize[data-tier="epic"] { --prize-border: #ad73cc; }
+.roulette-prize[data-tier="legendary"] { --prize-border: #e6ae55; }
+
+.roulette-reward-amount, .roulette-cost {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .23em;
+  white-space: nowrap;
+}
+
+.roulette-reward-amount { font-weight: 800; font-style: italic; }
+.roulette-reward-amount .currency-icon { width: 1.13em; }
+.roulette-odds { color: #ddd2df; font-size: .64em; font-weight: 650; }
+
+.roulette-prize[data-highlight="active"] {
+  border-color: #fff1a1;
+  background: #ffe350;
+  color: #140f13;
+}
+
+.roulette-prize[data-highlight="active"] .roulette-odds { color: #3d3016; }
+
+.roulette-prize[data-highlight="winner"] {
+  border-color: #fff1a1;
+  background: #3b301c;
+  box-shadow: inset 0 0 0 2px #21170c, 0 0 12px #ffe35067;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .roulette-prize[data-highlight="winner"] { animation: roulette-winner .42s ease-out; }
+
+  @keyframes roulette-winner {
+    40% { scale: 1.035; box-shadow: inset 0 0 0 2px #21170c, 0 0 20px #ffe350a6; }
+  }
+}
+
+.roulette-controls {
+  display: grid;
+  align-content: center;
+  gap: clamp(6px, calc(.9 * var(--stage-unit)), 18px);
+  min-width: 0;
+}
+
+.roulette-receipt {
+  padding: .7em .8em;
+  border: 2px solid #49424b;
+  border-radius: clamp(9px, calc(1.25 * var(--stage-unit)), 24px);
+  background: #1e1b21;
+  font-size: clamp(.8rem, calc(1.36 * var(--stage-unit)), 1.55rem);
+}
+
+.roulette-receipt h3 { margin-block-end: .35em; }
+#roulette-result { min-height: 2.5em; color: #eee0ef; font-weight: 650; }
+#roulette-availability { color: #f3a39c; font-size: clamp(.7rem, calc(.89 * var(--stage-unit)), 1rem); }
+#roulette-spin { min-height: clamp(42px, calc(4.5 * var(--stage-unit)), 86px); }
+.roulette-cost { border-inline-start: 1px solid currentColor; padding-inline-start: .45em; font-size: .82em; }
+.roulette-cost .currency-icon { width: 1.1em; }
 
 .details-frame {
   inset: 13.7% 5% 7.3%;
@@ -2166,6 +2269,7 @@ details[open] > .circle-button,
 
   .side-menu::before, .side-menu::after { display: none; }
   .side-menu .rail-button { flex: 1; min-width: 0; min-height: 42px; border-radius: 7px; }
+  .shop-menu .rail-button { padding-inline: .15em; font-size: clamp(.67rem, 3cqw, 1.1rem); }
 
   .menu-frame {
     position: relative;
@@ -2207,10 +2311,13 @@ details[open] > .circle-button,
   }
   #buy-tickets { position: static; min-height: 28px; font-size: clamp(.72rem, 4.7cqw, 1.65rem); }
 
-  .memory-frame { grid-template-rows: auto auto; padding: 0; }
+  .memory-frame, .roulette-frame { grid-template-rows: auto auto; padding: 0; }
   .memory-header { --mascot-width: clamp(54px, 20cqw, 112px); }
-  .memory-header h2 { font-size: clamp(1.05rem, 4.5cqw, 2.15rem); }
-  .memory-board { grid-template-columns: minmax(0, 1fr); }
+  :is(.memory-header, .roulette-header) h2 { font-size: clamp(1.05rem, 4.5cqw, 2.15rem); }
+  .memory-board, .roulette-board { grid-template-columns: minmax(0, 1fr); }
+  .roulette-prize { min-height: 50px; font-size: clamp(.72rem, 4cqw, 1.32rem); }
+  .roulette-controls { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+  #roulette-availability { grid-column: 1 / -1; }
   .memory-field { container-type: normal; }
   .memory-grid { width: min(100%, 530px); }
   .memory-controls {

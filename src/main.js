@@ -9,6 +9,7 @@ import { setupPlayerArea } from './player-area.js'
 import { createPonyPortrait } from './pony-card.js'
 import { loadProfile } from './profile.js'
 import { setupPullPanel } from './pull-panel.js'
+import { setupRoulette } from './roulette.js'
 import './design.css'
 import './style.css'
 
@@ -192,6 +193,7 @@ const sounds = setupGameSounds(document.querySelector('#pull-sound'))
 const renderPulls = setupPullPanel(getSelection, updateProfile, showPullScreen, sounds)
 const renderPlayerArea = setupPlayerArea(updateProfile, sounds)
 setupMemoryMatch(updateProfile, sounds)
+const renderRoulette = setupRoulette(updateProfile, sounds)
 
 async function updateProfile(action) {
   let profile
@@ -207,6 +209,7 @@ async function updateProfile(action) {
   profileError.hidden = true
   pullScreen = renderPulls(profile)
   renderPlayerArea(profile)
+  renderRoulette(profile)
   details.render(profile)
   showScreen()
   return profile
