@@ -77,7 +77,7 @@ export function setupCollection() {
       const status = document.createElement('span')
       status.className = 'status-pill card-status'
       status.textContent = owned ? 'Obtained' : 'Not obtained'
-      entry.append(createCardFace(pony, owned), status)
+      entry.append(createCardFace(pony, { copies: owned }), status)
       const splash = owned > 0 && characterArt(pony.id, 'splash')
       if (splash) {
         const open = document.createElement('button')

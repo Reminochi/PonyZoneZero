@@ -12,15 +12,36 @@ function createRewardCard({ rewardId, rank, isNew }) {
   card.className = 'pony-card result-card'
   card.dataset.rank = rank
   badge.className = 'result-rank'
-  badge.textContent = `${rank}-Rank`
-  card.append(createCardFace(pony, 0, traits), badge)
+  badge.setAttribute('role', 'img')
+  badge.setAttribute('aria-label', `${rank}-Rank`)
+  badge.textContent = rank
+
+  const face = createCardFace(pony, { subtitle: traits, closeUp: true })
+  face.querySelector('.card-caption').prepend(badge)
   if (isNew) {
     const label = document.createElement('span')
     label.className = 'result-new'
     label.textContent = 'New'
-    card.append(label)
+    face.append(label)
   }
+  card.append(face)
   return card
+}
+
+function createCardTurn(pony) {
+  const turn = document.createElement('span')
+  turn.className = 'reveal-card-turn'
+  turn.setAttribute('aria-hidden', 'true')
+
+  const back = document.createElement('span')
+  back.className = 'reveal-card-side reveal-card-back'
+
+  const front = document.createElement('span')
+  front.className = 'pony-card reveal-card-side reveal-card-front'
+  front.dataset.rank = pony.rank
+  front.append(createCardFace(pony))
+  turn.append(back, front)
+  return turn
 }
 
 export function setupPullPanel(getSelection, updateProfile, showPullScreen) {
@@ -37,7 +58,6 @@ export function setupPullPanel(getSelection, updateProfile, showPullScreen) {
   const cards = [document.querySelector('#left-card'), document.querySelector('#right-card')]
   const instruction = document.querySelector('#card-instruction')
   const advance = document.querySelector('#advance-cards')
-  const skipCards = document.querySelector('#skip-cards')
   const skipRewards = document.querySelector('#skip-rewards')
   const list = document.querySelector('#reward-list')
   const next = document.querySelector('#continue')
@@ -47,40 +67,76 @@ export function setupPullPanel(getSelection, updateProfile, showPullScreen) {
   const featuredRank = document.querySelector('#featured-rank')
   const featuredName = document.querySelector('#featured-name')
   const featuredCaption = document.querySelector('.featured-caption')
-  const rewardArt = document.querySelector('#reward-art')
+  const splashShine = document.querySelector('.splash-shine')
   const progress = document.querySelector('#splash-progress')
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
+  let rewardArt = document.querySelector('#reward-art')
   let profile
   let payment
   let busy = false
+  let renderedCardEvent
   let renderedSplash
   let renderedSummary = null
 
-  function renderCardEvent(pair, openCards, pullLabel) {
+  function prepareRewardArt(pony) {
+    const art = characterArt(pony.id, 'splash') ?? characterArt(pony.id, 'portrait')
+    if ((art ?? null) === rewardArt.getAttribute('src')) return
+
+    const image = new Image()
+    image.id = 'reward-art'
+    image.alt = ''
+    image.hidden = true
+    rewardArt.replaceWith(image)
+    rewardArt = image
+    if (!art) return
+
+    image.src = art
+    image.decode().then(
+      () => { image.hidden = false },
+      () => { image.removeAttribute('src') },
+    )
+  }
+
+  function renderCardEvent(reward, index, openCards, pullLabel) {
+    const key = `${profile.batchNumber}:${index}`
+    const newPair = renderedCardEvent !== key
+    renderedCardEvent = key
+
     cards.forEach((button, index) => {
       const open = Boolean(openCards & (1 << index))
-      const pony = characterById.get(pair[index])
+      const pony = characterById.get(reward.cards[index])
       const label = open ? `${pony.name} (${pony.rank})` : `Open ${index === 0 ? 'left' : 'right'} card`
-      if (button.getAttribute('aria-label') !== label) {
-        if (open) {
-          button.replaceChildren(createCardFace(pony))
-        } else {
-          const back = document.createElement('span')
-          const brand = document.createElement('span')
-          back.className = 'card-back'
-          back.setAttribute('aria-hidden', 'true')
-          brand.className = 'back-brand'
-          brand.textContent = 'PZ'
-          back.append(brand)
-          button.replaceChildren(back)
-        }
-        button.setAttribute('aria-label', label)
-      }
+      if (newPair) button.replaceChildren(createCardTurn(pony))
+      button.setAttribute('aria-label', label)
       button.dataset.rank = open ? pony.rank : ''
       button.setAttribute('aria-disabled', String(open))
     })
-    advance.hidden = openCards !== 3
+    advance.disabled = openCards !== 3
     instruction.textContent = pullLabel
+    if (newPair) prepareRewardArt(characterById.get(reward.rewardId))
+  }
+
+  function animateSplash(rank) {
+    for (const element of [featuredRank, featuredCaption, splashShine]) {
+      for (const animation of element.getAnimations()) animation.cancel()
+    }
+    if (reducedMotion.matches) return
+
+    featuredRank.animate([
+      { opacity: .25, translate: '-12px 0' },
+      { opacity: 1, translate: '0 0' },
+    ], { duration: 240, easing: 'ease-out' })
+    featuredCaption.animate([
+      { opacity: .25, translate: '0 12px' },
+      { opacity: 1, translate: '0 0' },
+    ], { duration: 300, easing: 'ease-out' })
+    if (rank === 'SSS') {
+      splashShine.animate([
+        { opacity: 0, translate: '-100% 0' },
+        { opacity: 1, offset: .3 },
+        { opacity: 0, translate: '100% 0' },
+      ], { duration: 520, easing: 'ease-out' })
+    }
   }
 
   function renderSplash(reward, index, count, pullLabel) {
@@ -88,19 +144,14 @@ export function setupPullPanel(getSelection, updateProfile, showPullScreen) {
     if (renderedSplash === key) return
     renderedSplash = key
     const pony = characterById.get(reward.rewardId)
-    const art = characterArt(pony.id, 'splash') ?? characterArt(pony.id, 'portrait')
+    prepareRewardArt(pony)
     featured.dataset.rank = reward.rank
     featuredRank.textContent = `${reward.rank}-Rank`
     featuredName.textContent = pony.name
     progress.hidden = count === 1
     progress.textContent = progress.hidden ? '' : pullLabel
     skipRewards.hidden = count === 1
-    rewardArt.hidden = !art
-    if (art && rewardArt.src !== art) rewardArt.src = art
-    if (!reducedMotion.matches) {
-      featuredCaption.animate([{ opacity: .4, translate: '0 8px' }, { opacity: 1, translate: '0 0' }], 200)
-      if (art) rewardArt.animate([{ opacity: 0 }, { opacity: 1 }], 240)
-    }
+    animateSplash(reward.rank)
   }
 
   function render(savedProfile) {
@@ -117,6 +168,7 @@ export function setupPullPanel(getSelection, updateProfile, showPullScreen) {
     }
     resumeLink.hidden = !pending
     if (!pending) {
+      renderedCardEvent = undefined
       renderedSplash = undefined
       renderedSummary = null
       list.replaceChildren()
@@ -126,8 +178,7 @@ export function setupPullPanel(getSelection, updateProfile, showPullScreen) {
     const { index, phase, openCards } = reveal
     const pullLabel = `Pull ${index + 1} / ${pending.length}`
     if (phase === 'cards') {
-      renderCardEvent(pending[index].cards, openCards, pullLabel)
-      skipCards.setAttribute('aria-label', pending.length > 1 ? 'Skip to results' : 'Skip card reveal')
+      renderCardEvent(pending[index], index, openCards, pullLabel)
       resumeLink.href = '#card-event'
       return 'card-event'
     }
@@ -246,7 +297,6 @@ export function setupPullPanel(getSelection, updateProfile, showPullScreen) {
   }))
   advance.addEventListener('click', () => advanceReveal('next'))
   next.addEventListener('click', () => advanceReveal('next'))
-  skipCards.addEventListener('click', () => advanceReveal('skip'))
   skipRewards.addEventListener('click', () => advanceReveal('skip'))
   for (const [button, count] of pullButtons) button.addEventListener('click', () => requestPull(count))
   cancelPayment.addEventListener('click', () => paymentDialog.close())

@@ -110,14 +110,17 @@ function setReveal(profile, index) {
   profile.reveal = { index, phase, openCards: 0 }
 }
 
+function nextCardEvent(pending, start) {
+  const index = pending.findIndex((reward, index) => index >= start && reward.cards)
+  return index < 0 ? pending.length : index
+}
+
 function restoreReveal(profile) {
   if (!profile.pending || profile.reveal) return
   // Earlier saves only tracked the next card event and its open cards.
-  const eventIndex = profile.pending.findIndex((result, index) =>
-    result.cards && index >= (profile.revealIndex ?? 0)
-  )
-  setReveal(profile, eventIndex < 0 ? profile.pending.length : eventIndex)
-  if (eventIndex >= 0) profile.reveal.openCards = profile.openCards ?? 0
+  const eventIndex = nextCardEvent(profile.pending, profile.revealIndex ?? 0)
+  setReveal(profile, eventIndex)
+  if (eventIndex < profile.pending.length) profile.reveal.openCards = profile.openCards ?? 0
   delete profile.revealIndex
   delete profile.openCards
 }
@@ -134,19 +137,20 @@ export function updateReveal(batchNumber, expected, action) {
     const reveal = profile.reveal
     if (reveal.index !== expected.index || reveal.phase !== expected.phase || reveal.phase === 'summary') return false
 
-    if (action === 'skip' && profile.pending.length > 1) {
-      setReveal(profile, profile.pending.length)
-    } else if (reveal.phase === 'cards') {
-      if (action === 'next' || action === 'skip') {
-        if (action === 'next' && reveal.openCards !== 3) return false
+    if (reveal.phase === 'cards') {
+      if (action === 'next') {
+        if (reveal.openCards !== 3) return false
         reveal.phase = 'splash'
       } else {
         if (action !== 0 && action !== 1) return false
         reveal.openCards |= 1 << action
       }
-    } else {
-      if (action !== 'next') return false
+    } else if (action === 'next') {
       setReveal(profile, reveal.index + 1)
+    } else if (action === 'skip' && profile.pending.length > 1) {
+      setReveal(profile, nextCardEvent(profile.pending, reveal.index + 1))
+    } else {
+      return false
     }
     return true
   })

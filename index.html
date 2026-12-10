@@ -199,14 +199,14 @@
           <button class="pony-card reveal-card" type="button" id="right-card"></button>
         </div>
         <div class="reveal-actions">
-          <button class="game-button" type="button" id="skip-cards">Skip</button>
-          <button class="game-button accent" type="button" id="advance-cards" hidden>Continue</button>
+          <button class="game-button accent" type="button" id="advance-cards" disabled>Continue</button>
         </div>
       </section>
 
       <section class="screen results" id="pull-reward" aria-labelledby="reward-heading" hidden>
         <article class="featured-reward" id="featured-reward">
           <img id="reward-art" alt="" hidden>
+          <span class="splash-shine" aria-hidden="true"></span>
           <p class="reward-rank" id="featured-rank"></p>
           <div class="featured-caption">
             <p class="splash-progress" id="splash-progress" hidden></p>
@@ -215,7 +215,7 @@
           </div>
         </article>
         <footer class="reward-toolbar">
-          <button class="game-button" type="button" id="skip-rewards" aria-label="Skip to results" hidden>Skip</button>
+          <button class="game-button" type="button" id="skip-rewards" aria-label="Skip to the next card event or results" hidden>Skip</button>
           <button class="game-button accent" type="button" id="continue">Continue</button>
         </footer>
       </section>
