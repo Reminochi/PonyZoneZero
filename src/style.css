@@ -1740,6 +1740,21 @@ details[open] > .circle-button,
   --result-glow: #c5baff70;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .result-card {
+    animation: result-card-arrive .24s ease-out both;
+    animation-delay: calc(var(--result-index, 0) * 34ms);
+  }
+
+  .result-card:is([data-rank="S"], [data-rank="SSS"]) { --result-entry-brightness: 1.22; }
+
+  @keyframes result-card-arrive {
+    from { opacity: 0; transform: translateY(10px) scale(.97); }
+    45% { filter: brightness(var(--result-entry-brightness, 1)); }
+    to { opacity: 1; transform: none; filter: none; }
+  }
+}
+
 .result-card .pony-face {
   display: block;
   isolation: isolate;

@@ -4,13 +4,14 @@ import { hardPity } from './pulls.js'
 import { createCardFace } from './pony-card.js'
 import { finishReveal, pullCost, spendTickets, unrevealedPulls, updateReveal } from './profile.js'
 
-function createRewardCard({ rewardId, rank, isNew }) {
+function createRewardCard({ rewardId, rank, isNew }, index) {
   const pony = characterById.get(rewardId)
   const card = document.createElement('li')
   const badge = document.createElement('span')
   const traits = [pony.attribute, pony.specialty].filter(Boolean).join(' · ')
   card.className = 'pony-card result-card'
   card.dataset.rank = rank
+  card.style.setProperty('--result-index', index)
   badge.className = 'result-rank'
   badge.setAttribute('role', 'img')
   badge.setAttribute('aria-label', `${rank}-Rank`)
