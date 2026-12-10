@@ -90,6 +90,26 @@
             </button>
           </div>
         </footer>
+
+        <dialog class="pull-payment" id="pull-payment" aria-labelledby="pull-payment-heading" aria-describedby="pull-payment-description pull-payment-costs">
+          <h2 id="pull-payment-heading">Use Polychromes?</h2>
+          <p id="pull-payment-description"></p>
+          <dl class="pull-payment-costs" id="pull-payment-costs">
+            <div>
+              <dt><span class="currency-icon currency-ticket" aria-hidden="true"></span>Tapes</dt>
+              <dd id="pull-payment-tapes"></dd>
+            </div>
+            <div>
+              <dt><span class="currency-icon currency-chrome" aria-hidden="true"></span>Polychromes</dt>
+              <dd id="pull-payment-polychromes"></dd>
+            </div>
+          </dl>
+          <p id="pull-payment-status" role="status" hidden></p>
+          <div class="pull-payment-actions">
+            <button class="game-button" type="button" id="cancel-pull-payment" autofocus>Cancel</button>
+            <button class="game-button accent" type="button" id="confirm-pull-payment">Confirm</button>
+          </div>
+        </dialog>
       </section>
 
       <section class="screen menu-screen" id="boost-selection" aria-labelledby="boost-heading" hidden>

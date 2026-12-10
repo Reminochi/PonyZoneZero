@@ -73,23 +73,35 @@ export function loadProfile() {
   return accessProfile()
 }
 
-export function spendTickets(count, selection) {
-  return accessProfile(profile => {
-    if (profile.pending || profile.tickets < count) return false
+export function pullCost(profile, count) {
+  const tickets = Math.min(profile.tickets, count)
+  return { tickets, polychromes: (count - tickets) * ticketPrice }
+}
+
+export async function spendTickets(count, selection, approvedPolychromes = 0) {
+  let started = false
+  const profile = await accessProfile(profile => {
+    const cost = pullCost(profile, count)
+    if (profile.pending || cost.polychromes !== approvedPolychromes || profile.polychromes < cost.polychromes) {
+      return false
+    }
     const { results, progress } = resolvePulls(count, profile.progress, selection)
     for (const result of results) {
       const copies = profile.copies[result.rewardId] ?? 0
       result.isNew = copies === 0
       profile.copies[result.rewardId] = copies + 1
     }
-    profile.tickets -= count
+    profile.tickets -= cost.tickets
+    profile.polychromes -= cost.polychromes
     profile.progress = progress
     profile.batchNumber++
     profile.pending = results
     profile.pendingDetails = { targetId: selection.targetId, playedAt: Date.now() }
     setReveal(profile, 0)
+    started = true
     return true
   })
+  return { profile, started }
 }
 
 function setReveal(profile, index) {

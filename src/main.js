@@ -37,6 +37,7 @@ function showScreen() {
   if (screen === stage.dataset.screen) return
   const previousScreen = document.getElementById(stage.dataset.screen)
   for (const details of previousScreen.querySelectorAll('details[open]')) details.open = false
+  for (const dialog of previousScreen.querySelectorAll('dialog[open]')) dialog.close()
   for (const panel of screens) panel.hidden = panel.id !== screen
   stage.dataset.screen = screen
   if (screen === 'pull-details') details.open()
