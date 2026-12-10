@@ -1352,7 +1352,25 @@ details[open] > .circle-button,
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .memory-card-art { transition: transform .24s ease-in-out; }
+  .memory-card-art { transition: transform .3s cubic-bezier(.42, 0, .28, 1); }
+
+  .memory-card[data-state="matched"] {
+    animation: memory-pair-match .34s .18s ease-out;
+  }
+
+  .memory-card[data-state="miss"] {
+    animation: memory-pair-miss .26s .18s ease-in-out;
+  }
+
+  @keyframes memory-pair-match {
+    45% { scale: 1.045; box-shadow: 0 0 14px #ffdf6373; }
+  }
+
+  @keyframes memory-pair-miss {
+    25% { translate: -3px 0; }
+    55% { translate: 3px 0; }
+    80% { translate: -1px 0; }
+  }
 }
 
 .memory-controls {
@@ -1401,6 +1419,16 @@ details[open] > .circle-button,
 
 .memory-prize strong { font-weight: 800; }
 .memory-prize .currency-icon { width: 1.64em; }
+
+.memory-earned .is-paid { color: var(--yellow); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .memory-earned .is-paid { animation: memory-payout .46s ease-out; }
+
+  @keyframes memory-payout {
+    38% { scale: 1.13; text-shadow: 0 0 12px #ffdf6380; }
+  }
+}
 
 .memory-earned {
   display: flex;

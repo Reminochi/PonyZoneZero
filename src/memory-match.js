@@ -88,7 +88,10 @@ export function setupMemoryMatch(updateProfile) {
     restart.disabled = rewardDue
     retry.disabled = false
     restart.textContent = 'Play again'
-    if (profile) earned.textContent = payout
+    if (profile) {
+      earned.textContent = payout
+      earned.classList.add('is-paid')
+    }
     status.textContent = profile ? `All pairs found. You earned ${payout} Polychromes.` : 'Reward could not be saved. Try again.'
     paying = false
     if (grid.contains(document.activeElement)) (profile ? restart : retry).focus()
@@ -133,6 +136,7 @@ export function setupMemoryMatch(updateProfile) {
     first = null
     matched = 0
     earned.textContent = '0'
+    earned.classList.remove('is-paid')
     status.textContent = `0 / ${symbols.length} pairs found`
     restart.textContent = 'Restart'
     renderBoard()
