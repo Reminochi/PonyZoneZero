@@ -17,14 +17,19 @@ const pullScreens = ['card-event', 'pull-reward', 'pull-results']
 const name = document.querySelector('#target-name')
 const attribute = document.querySelector('#target-attribute')
 const specialty = document.querySelector('#target-specialty')
-const portrait = document.querySelector('#target-portrait')
+const portraitStage = document.querySelector('.banner-portrait')
+const nameplate = document.querySelector('.target-nameplate')
 const previous = document.querySelector('#previous-target')
 const next = document.querySelector('#next-target')
 const saveStatus = document.querySelector('#save-status')
 const boostTrigger = document.querySelector('.boost-trigger')
 const boostPortraits = document.querySelectorAll('.boost-preview .portrait-closeup')
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
 
 let targetIndex = 0
+let requestedIndex = 0
+let targetRequest = 0
+let portrait = document.querySelector('#target-portrait')
 let boostIds
 let pullScreen
 
@@ -67,21 +72,73 @@ function saveSelection() {
   saveStatus.hidden = saveBannerSelection(sssTargets[targetIndex].id, boostIds)
 }
 
-function renderTarget() {
-  const target = sssTargets[targetIndex]
+function createTargetPortrait(target) {
+  const image = new Image()
   const art = characterArt(target.id, 'portrait')
+  image.alt = ''
+  image.dataset.character = target.id
+  image.hidden = !art
+  if (art) image.src = art
+  return image
+}
+
+function renderTarget(index, image, direction = 0) {
+  const target = sssTargets[index]
+  targetIndex = index
   name.textContent = target.name
   attribute.textContent = target.attribute
   attribute.dataset.attribute = target.attribute
   specialty.textContent = target.specialty
-  portrait.dataset.character = target.id
-  portrait.hidden = !art
-  if (art) portrait.src = art
+
+  const outgoing = portrait
+  outgoing.removeAttribute('id')
+  image.id = 'target-portrait'
+  portrait = image
+  for (const animation of nameplate.getAnimations()) animation.cancel()
+
+  if (!direction || reducedMotion.matches || stage.dataset.screen !== 'signal-search') {
+    portraitStage.replaceChildren(image)
+    return
+  }
+
+  const shift = 24 * direction
+  const { opacity, translate } = getComputedStyle(outgoing)
+  for (const animation of outgoing.getAnimations()) animation.cancel()
+  const exit = outgoing.animate([
+    { opacity, translate },
+    { opacity: 0, translate: `${-shift}px 0` },
+  ], { duration: 260, easing: 'ease-in-out', fill: 'forwards' })
+  exit.onfinish = () => outgoing.remove()
+
+  portraitStage.append(image)
+  image.animate([
+    { opacity: 0, translate: `${shift}px 0` },
+    { opacity: 1, translate: '0 0' },
+  ], { duration: 320, easing: 'ease-out' })
+  nameplate.animate([
+    { opacity: .65, translate: `${shift / 3}px 0` },
+    { opacity: 1, translate: '0 0' },
+  ], { duration: 240, easing: 'ease-out' })
 }
 
-function moveTarget(offset) {
-  targetIndex = (targetIndex + offset + sssTargets.length) % sssTargets.length
-  renderTarget()
+async function moveTarget(offset) {
+  requestedIndex = (requestedIndex + offset + sssTargets.length) % sssTargets.length
+  const request = ++targetRequest
+  const index = requestedIndex
+  if (index === targetIndex) return
+
+  const image = createTargetPortrait(sssTargets[index])
+  if (!image.hidden) {
+    try {
+      await image.decode()
+    } catch {
+      image.hidden = true
+      image.removeAttribute('src')
+    }
+  }
+  if (request !== targetRequest) return
+
+  renderTarget(index, image, offset)
   saveSelection()
 }
 
@@ -100,10 +157,13 @@ function renderBoostPortraits() {
 
 function restoreSelection() {
   const saved = loadBannerSelection()
-  targetIndex = saved.targetIndex
+  ++targetRequest
+  requestedIndex = saved.targetIndex
   boostIds = saved.boostIds
   renderBoostPortraits()
-  renderTarget()
+  if (portrait.dataset.character !== sssTargets[requestedIndex].id) {
+    renderTarget(requestedIndex, createTargetPortrait(sssTargets[requestedIndex]))
+  }
 }
 
 const openBoostSelection = setupBoostSelection(selectedIds => {
