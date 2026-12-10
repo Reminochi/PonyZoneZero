@@ -12,6 +12,7 @@ import { createPonyPortrait } from './pony-card.js'
 import { loadProfile } from './profile.js'
 import { setupPullPanel } from './pull-panel.js'
 import { setupRoulette } from './roulette.js'
+import { setupSecretPull } from './secret-pull.js'
 import { setupTicTacToe } from './tic-tac-toe.js'
 import './design.css'
 import './style.css'
@@ -194,6 +195,7 @@ function getSelection() {
 
 const details = setupDetails(getSelection)
 const sounds = setupGameSounds(document.querySelector('#pull-sound'))
+setupSecretPull(sounds)
 const renderPulls = setupPullPanel(getSelection, updateProfile, showPullScreen, sounds)
 const renderPlayerArea = setupPlayerArea(updateProfile, sounds)
 setupMemoryMatch(updateProfile, sounds)

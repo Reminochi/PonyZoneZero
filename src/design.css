@@ -20,13 +20,13 @@
     url("./assets/scenes/card-event-backdrop.png") center / cover no-repeat #111624;
 }
 
-.pull-intro {
+.pull-intro, .secret-pull {
   background: radial-gradient(ellipse at center, #08132195, #080a10f0 82%),
     url("./assets/scenes/card-event-backdrop.png") center / cover no-repeat #080a10;
 }
 
 /* The transparent 1920 × 1080 export contains one 458 × 697 card. */
-.reveal-card-back {
+.reveal-card-back, .secret-card {
   background: url("./assets/ui/reveal-card-back.png") 29.9590% 51.9582% / 419.2140% 154.9498% no-repeat;
 }
 

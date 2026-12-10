@@ -50,6 +50,7 @@
             </div>
           </dl>
         </div>
+        <button class="banner-secret" id="open-secret-pull" type="button" aria-label="Unknown signal" aria-haspopup="dialog"></button>
         <button class="circle-button banner-arrow previous" id="previous-target" type="button" aria-label="Previous SSS target"><span class="chevron left" aria-hidden="true"></span></button>
         <button class="circle-button banner-arrow next" id="next-target" type="button" aria-label="Next SSS target"><span class="chevron" aria-hidden="true"></span></button>
 
@@ -123,6 +124,20 @@
             <h2 id="pull-intro-heading">Searching for Signal</h2>
           </div>
           <button class="game-button accent" type="button" id="skip-pull-intro" autofocus>Skip</button>
+        </dialog>
+        <dialog class="secret-pull" id="secret-pull" aria-labelledby="secret-heading">
+          <div class="secret-stage" id="secret-stage">
+            <div class="secret-card-scene" id="secret-card-scene">
+              <h2 id="secret-heading">Unknown Signal</h2>
+              <button class="secret-card" id="secret-card" type="button" aria-label="Reveal secret card"></button>
+              <p>Tap to reveal</p>
+            </div>
+            <video id="secret-video" aria-label="Secret signal video" controls playsinline preload="none" hidden></video>
+            <p id="secret-video-error" role="status" hidden>Playback failed. Use the video controls to try again.</p>
+            <form class="secret-close" method="dialog">
+              <button class="game-button" id="close-secret-pull" type="submit">Close</button>
+            </form>
+          </div>
         </dialog>
       </section>
 

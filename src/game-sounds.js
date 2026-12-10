@@ -30,6 +30,7 @@ export function setupGameSounds(button) {
   let output
   let ready
   let preferenceVersion = 0
+  let musicPaused = false
 
   music.loop = true
   music.preload = 'none'
@@ -114,13 +115,21 @@ export function setupGameSounds(button) {
     }
   }
 
-  button.hidden = !AudioContext
-  showPreference()
-  document.addEventListener('click', () => {
-    if (!AudioContext || !enabled || !music.paused) return
+  function playMusic() {
+    if (!AudioContext || !enabled || musicPaused || !music.paused) return
     if (!music.getAttribute('src')) music.src = musicFile
     music.play().catch(() => {})
-  })
+  }
+
+  function setMusicPaused(paused) {
+    musicPaused = paused
+    if (paused) music.pause()
+    else if (music.getAttribute('src')) playMusic()
+  }
+
+  button.hidden = !AudioContext
+  showPreference()
+  document.addEventListener('click', playMusic)
   button.addEventListener('click', () => {
     enabled = !enabled
     preferenceVersion++
@@ -140,5 +149,5 @@ export function setupGameSounds(button) {
     }
   })
 
-  return { unlock, play }
+  return { unlock, play, setMusicPaused, get enabled() { return enabled } }
 }
