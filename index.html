@@ -56,9 +56,9 @@
         <div class="banner-options">
           <div class="boost-section">
             <span class="rank-sticker" data-rank="S" aria-hidden="true"></span>
-            <div class="boost-preview" aria-label="Boosted S targets">
-              <span id="first-boost-name"></span>
-              <span id="second-boost-name"></span>
+            <div class="boost-preview" role="group" aria-label="Boosted S targets">
+              <span class="portrait-closeup"></span>
+              <span class="portrait-closeup"></span>
             </div>
             <a class="boost-trigger" href="#boost-selection" aria-label="Choose boosted S targets"></a>
           </div>
@@ -251,6 +251,16 @@
             <span id="collection-page"></span>
           </div>
         </div>
+        <dialog class="collection-splash" id="collection-splash" aria-labelledby="collection-splash-name">
+          <header class="collection-splash-header">
+            <h2 id="collection-splash-name"></h2>
+            <form method="dialog">
+              <button class="game-button" type="submit" autofocus>Close</button>
+            </form>
+          </header>
+          <div id="collection-splash-art"></div>
+          <p id="collection-splash-status" role="status" hidden></p>
+        </dialog>
       </section>
 
       <section class="screen menu-screen" id="exchange" aria-labelledby="exchange-heading" hidden>

@@ -70,11 +70,6 @@
   background: url("./assets/ui/shop-icon-sprite.png") 3.8213% 97.5442% / 3096.7742% 1741.9355% no-repeat;
 }
 
-.boost-preview {
-  aspect-ratio: 307 / 167;
-  background: url("./assets/ui/boost-selector-frame.png") 97.4582% 72.0701% / 625.4072% 646.7066% no-repeat;
-}
-
 .rank-sticker[data-rank="S"] {
   aspect-ratio: 64 / 63;
   background: url("./assets/ui/s-rank-badge.png") 83.6746% 63.0285% / 3000.0000% 1714.2857% no-repeat;

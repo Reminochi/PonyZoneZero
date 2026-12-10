@@ -1,8 +1,10 @@
 import { legacyRoster, roster } from './characters.js'
+import { characterArt } from './character-art.js'
 import { unrevealedPulls } from './profile.js'
 import { createCardFace } from './pony-card.js'
 
 const pageSize = 2
+const hiddenLegacyIds = new Set(['morning-dew', 'clover-step'])
 
 export function setupCollection() {
   const rankButtons = document.querySelectorAll('[data-collection-rank]')
@@ -13,17 +15,44 @@ export function setupCollection() {
   const empty = document.querySelector('#collection-empty')
   const previous = document.querySelector('#collection-previous')
   const next = document.querySelector('#collection-next')
+  const splashViewer = document.querySelector('#collection-splash')
+  const splashName = document.querySelector('#collection-splash-name')
+  const splashArt = document.querySelector('#collection-splash-art')
+  const splashStatus = document.querySelector('#collection-splash-status')
   let profile
   let rankFilter = null
   let statusFilter = null
   let page = 0
+
+  async function showSplash(pony, splash) {
+    const image = new Image()
+    image.alt = `${pony.name} splash art`
+    splashArt.hidden = true
+    splashArt.replaceChildren(image)
+    splashName.textContent = pony.name
+    splashStatus.textContent = 'Loading artwork…'
+    splashStatus.hidden = false
+    splashViewer.showModal()
+    image.src = splash
+
+    try {
+      await image.decode()
+    } catch {
+      if (splashViewer.open && image.isConnected) splashStatus.textContent = 'Artwork could not be loaded.'
+      return
+    }
+    if (!splashViewer.open || !image.isConnected) return
+
+    splashStatus.hidden = true
+    splashArt.hidden = false
+  }
 
   function render(savedProfile) {
     if (!savedProfile) return
     profile = savedProfile
     const copies = { ...profile.copies }
     for (const { rewardId } of unrevealedPulls(profile)) copies[rewardId]--
-    const ownedLegacy = legacyRoster.filter(pony => copies[pony.id] > 0)
+    const ownedLegacy = legacyRoster.filter(pony => copies[pony.id] > 0 && !hiddenLegacyIds.has(pony.id))
     const ranked = [...roster, ...ownedLegacy].filter(pony => !rankFilter || pony.rank === rankFilter)
     const obtained = ranked.filter(pony => copies[pony.id] > 0).length
     const visible = ranked.filter(pony => {
@@ -42,12 +71,23 @@ export function setupCollection() {
       const entry = document.createElement('li')
       const owned = copies[pony.id] ?? 0
       entry.className = 'pony-card'
+      entry.dataset.character = pony.id
       entry.dataset.rank = pony.rank
       entry.dataset.owned = Boolean(owned)
       const status = document.createElement('span')
       status.className = 'status-pill card-status'
       status.textContent = owned ? 'Obtained' : 'Not obtained'
       entry.append(createCardFace(pony, owned), status)
+      const splash = owned > 0 && characterArt(pony.id, 'splash')
+      if (splash) {
+        const open = document.createElement('button')
+        open.type = 'button'
+        open.className = 'collection-card-open'
+        open.setAttribute('aria-haspopup', 'dialog')
+        open.setAttribute('aria-label', `View splash art for ${pony.name}`)
+        open.addEventListener('click', () => showSplash(pony, splash))
+        entry.append(open)
+      }
       return entry
     }))
   }

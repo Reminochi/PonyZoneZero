@@ -1,5 +1,5 @@
 import { characterById, sTargets } from './characters.js'
-import { createCardFace } from './pony-card.js'
+import { createPonyPortrait } from './pony-card.js'
 
 export function setupBoostSelection(confirm) {
   const roster = document.querySelector('#boost-roster')
@@ -36,10 +36,19 @@ export function setupBoostSelection(confirm) {
   for (const pony of sTargets) {
     const entry = document.createElement('li')
     const card = document.createElement('button')
+    const art = document.createElement('span')
+    const name = document.createElement('strong')
+    const portrait = createPonyPortrait(pony, true)
     card.type = 'button'
     card.className = 'pony-card boost-card'
-    card.setAttribute('aria-label', `${pony.name}, ${pony.attribute}, ${pony.specialty}`)
-    card.append(createCardFace(pony, 0, `${pony.attribute} · ${pony.specialty}`))
+    art.className = 'portrait-closeup boost-card-art'
+    name.className = 'boost-card-name'
+    name.textContent = pony.name
+    if (portrait) {
+      portrait.loading = 'lazy'
+      art.append(portrait)
+    }
+    card.append(art, name)
     card.addEventListener('click', () => {
       const selectedSlot = draft.indexOf(pony.id)
       const emptySlot = draft.indexOf(null)

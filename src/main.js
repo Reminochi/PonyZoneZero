@@ -5,6 +5,7 @@ import { characterArt } from './character-art.js'
 import { setupDetails } from './details.js'
 import { setupMemoryMatch } from './memory-match.js'
 import { setupPlayerArea } from './player-area.js'
+import { createPonyPortrait } from './pony-card.js'
 import { loadProfile } from './profile.js'
 import { setupPullPanel } from './pull-panel.js'
 import './design.css'
@@ -21,7 +22,7 @@ const previous = document.querySelector('#previous-target')
 const next = document.querySelector('#next-target')
 const saveStatus = document.querySelector('#save-status')
 const boostTrigger = document.querySelector('.boost-trigger')
-const boostNames = [document.querySelector('#first-boost-name'), document.querySelector('#second-boost-name')]
+const boostPortraits = document.querySelectorAll('.boost-preview .portrait-closeup')
 
 let targetIndex = 0
 let boostIds
@@ -84,9 +85,16 @@ function moveTarget(offset) {
   saveSelection()
 }
 
-function renderBoostNames() {
+function renderBoostPortraits() {
   for (const [index, id] of boostIds.entries()) {
-    boostNames[index].textContent = characterById.get(id).name
+    const slot = boostPortraits[index]
+    const pony = characterById.get(id)
+    if (slot.dataset.character === id) continue
+    const image = createPonyPortrait(pony, true)
+    if (image) image.alt = pony.name
+    slot.replaceChildren(image ?? pony.name)
+    slot.title = pony.name
+    slot.dataset.character = id
   }
 }
 
@@ -94,13 +102,13 @@ function restoreSelection() {
   const saved = loadBannerSelection()
   targetIndex = saved.targetIndex
   boostIds = saved.boostIds
-  renderBoostNames()
+  renderBoostPortraits()
   renderTarget()
 }
 
 const openBoostSelection = setupBoostSelection(selectedIds => {
   boostIds = selectedIds
-  renderBoostNames()
+  renderBoostPortraits()
   saveSelection()
   location.replace('#signal-search')
 })
