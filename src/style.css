@@ -624,6 +624,99 @@ details[open] > .circle-button,
 
 .pull-payment-actions .game-button { min-height: 42px; font-size: clamp(.84rem, 3.8vw, 1.12rem); }
 
+.pull-intro {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  color: #fff;
+}
+
+.pull-intro[open] { display: grid; place-items: center; }
+.pull-intro::backdrop { background: #000; }
+
+.pull-intro-scene {
+  display: grid;
+  justify-items: center;
+  gap: clamp(.65rem, 3dvh, 2rem);
+  padding-inline: 1rem;
+  text-align: center;
+}
+
+.pull-intro-scene h2 {
+  font-size: clamp(1rem, 4.8vmin, 3.25rem);
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: .055em;
+  text-transform: uppercase;
+  text-shadow: 0 .08em .16em #080a10;
+}
+
+.pull-intro-receiver {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(78vw, 64dvh, 32rem);
+  aspect-ratio: 2 / 1;
+  overflow: hidden;
+  border: clamp(2px, .5vmin, 5px) solid #53636a;
+  border-radius: clamp(12px, 2vmin, 28px);
+  background:
+    repeating-linear-gradient(0deg, #050b10a6 0 2px, transparent 2px 5px),
+    radial-gradient(ellipse, #244451, #0b131a 77%);
+  box-shadow: 0 0 0 3px #07090b, inset 0 0 0 3px #07090b, 0 12px 34px #000c;
+}
+
+.pull-intro-receiver .currency-ticket { width: 25%; }
+
+.pull-intro-receiver::after {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 34%;
+  background: linear-gradient(90deg, transparent, #ffe95a5c calc(100% - 2px), #fff089 calc(100% - 2px));
+  opacity: 0;
+  content: "";
+}
+
+#skip-pull-intro {
+  position: absolute;
+  right: max(4vw, env(safe-area-inset-right));
+  bottom: max(4dvh, env(safe-area-inset-bottom));
+  min-width: clamp(110px, 12vw, 245px);
+  min-height: 42px;
+}
+
+#skip-pull-intro:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .pull-intro[open] .pull-intro-scene { animation: pull-intro-scene .98s ease-out both; }
+  .pull-intro[open] .currency-ticket { animation: pull-intro-tape .36s cubic-bezier(.17, .7, .3, 1) both; }
+  .pull-intro[open] .pull-intro-receiver::after { animation: pull-intro-scan .46s .3s ease-in-out both; }
+
+  @keyframes pull-intro-scene {
+    from { opacity: 0; transform: scale(.98); }
+    18%, 80% { opacity: 1; transform: scale(1); }
+    to { opacity: 0; transform: scale(1.025); }
+  }
+
+  @keyframes pull-intro-tape {
+    from { opacity: 0; transform: translateX(-65%) rotate(-18deg) scale(.76); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @keyframes pull-intro-scan {
+    from { opacity: 0; transform: translateX(-100%); }
+    18%, 82% { opacity: 1; }
+    to { opacity: 0; transform: translateX(295%); }
+  }
+}
+
 #profile-error {
   position: absolute;
   z-index: 5;

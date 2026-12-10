@@ -56,6 +56,10 @@ export function setupPullPanel(getSelection, updateProfile, showPullScreen) {
   const paymentStatus = document.querySelector('#pull-payment-status')
   const cancelPayment = document.querySelector('#cancel-pull-payment')
   const confirmPayment = document.querySelector('#confirm-pull-payment')
+  const intro = document.querySelector('#pull-intro')
+  const introScene = intro.querySelector('.pull-intro-scene')
+  const skipIntro = document.querySelector('#skip-pull-intro')
+  const splash = document.querySelector('#pull-reward')
   const cards = [document.querySelector('#left-card'), document.querySelector('#right-card')]
   const instruction = document.querySelector('#card-instruction')
   const advance = document.querySelector('#advance-cards')
@@ -233,6 +237,31 @@ export function setupPullPanel(getSelection, updateProfile, showPullScreen) {
     else paymentDialog.showModal()
   }
 
+  function finishIntro() {
+    if (!intro.open) return
+    intro.close()
+    showPullScreen()
+    if (!splash.hidden) animateSplash(featured.dataset.rank)
+  }
+
+  function playIntro() {
+    if (reducedMotion.matches || banner.hidden) {
+      showPullScreen()
+      return
+    }
+
+    intro.showModal()
+    const [animation] = introScene.getAnimations()
+    if (!animation) {
+      finishIntro()
+      return
+    }
+
+    animation.finished.then(finishIntro, () => {
+      if (reducedMotion.matches) finishIntro()
+    })
+  }
+
   async function startPull(request, approvedPolychromes = 0) {
     if (busy) return
     const { count, selection } = request
@@ -259,7 +288,7 @@ export function setupPullPanel(getSelection, updateProfile, showPullScreen) {
 
     if (started) {
       paymentDialog.close()
-      showPullScreen()
+      playIntro()
       return
     }
     if (!saved) {
@@ -299,6 +328,11 @@ export function setupPullPanel(getSelection, updateProfile, showPullScreen) {
   advance.addEventListener('click', () => advanceReveal('next'))
   next.addEventListener('click', () => advanceReveal('next'))
   skipRewards.addEventListener('click', () => advanceReveal('skip'))
+  skipIntro.addEventListener('click', finishIntro)
+  intro.addEventListener('cancel', event => {
+    event.preventDefault()
+    finishIntro()
+  })
   for (const [button, count] of pullButtons) button.addEventListener('click', () => requestPull(count))
   cancelPayment.addEventListener('click', () => paymentDialog.close())
   confirmPayment.addEventListener('click', () => {
