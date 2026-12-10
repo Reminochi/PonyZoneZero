@@ -45,8 +45,9 @@ function createCardTurn(pony) {
   return turn
 }
 
-export function setupPullPanel(getSelection, updateProfile, showPullScreen) {
+export function setupPullPanel(getSelection, updateProfile, showPullScreen, sounds) {
   const pullButtons = [[document.querySelector('#pull-one'), 1], [document.querySelector('#pull-ten'), 10]]
+  const pullFeedback = document.querySelector('#pull-feedback')
   const banner = document.querySelector('#signal-search')
   const paymentDialog = document.querySelector('#pull-payment')
   const paymentHeading = document.querySelector('#pull-payment-heading')
@@ -60,8 +61,11 @@ export function setupPullPanel(getSelection, updateProfile, showPullScreen) {
   const introScene = intro.querySelector('.pull-intro-scene')
   const skipIntro = document.querySelector('#skip-pull-intro')
   const splash = document.querySelector('#pull-reward')
+  const eventCards = document.querySelector('.event-cards')
   const cards = [document.querySelector('#left-card'), document.querySelector('#right-card')]
+  const cardHeading = document.querySelector('#card-heading')
   const instruction = document.querySelector('#card-instruction')
+  const nextEventGuarantee = document.querySelector('#card-event-guarantee')
   const advance = document.querySelector('#advance-cards')
   const skipRewards = document.querySelector('#skip-rewards')
   const list = document.querySelector('#reward-list')
@@ -116,8 +120,15 @@ export function setupPullPanel(getSelection, updateProfile, showPullScreen) {
       button.dataset.rank = open ? pony.rank : ''
       button.setAttribute('aria-disabled', String(open))
     })
-    advance.disabled = openCards !== 3
-    instruction.textContent = pullLabel
+    const outcome = openCards === 3 ? reward.rank : ''
+    advance.disabled = !outcome
+    if (instruction.textContent !== pullLabel) instruction.textContent = pullLabel
+    if (cardHeading.dataset.rank !== outcome) {
+      cardHeading.dataset.rank = outcome
+      cardHeading.textContent = outcome ? `${outcome}-Rank Reward` : 'Tap to Reveal'
+      nextEventGuarantee.hidden = outcome !== 'S'
+      eventCards.dataset.outcome = outcome
+    }
     if (newPair) prepareRewardArt(characterById.get(reward.rewardId))
   }
 
@@ -168,8 +179,10 @@ export function setupPullPanel(getSelection, updateProfile, showPullScreen) {
     document.querySelector('#guarantee').hidden = hiddenEvent || !profile.progress.guaranteedSSS
     for (const [button, count] of pullButtons) {
       const { polychromes } = pullCost(profile, count)
-      button.disabled = Boolean(pending) || polychromes > profile.polychromes
-      button.setAttribute('aria-haspopup', !button.disabled && polychromes > 0 ? 'dialog' : 'false')
+      const unaffordable = polychromes > profile.polychromes
+      button.disabled = Boolean(pending)
+      button.toggleAttribute('data-unaffordable', unaffordable)
+      button.setAttribute('aria-haspopup', !pending && !unaffordable && polychromes > 0 ? 'dialog' : 'false')
     }
     resumeLink.hidden = !pending
     if (!pending) {
@@ -262,9 +275,21 @@ export function setupPullPanel(getSelection, updateProfile, showPullScreen) {
     })
   }
 
+  function rejectPull(button, shortage) {
+    sounds.unlock()
+    sounds.play('insufficient')
+    const currency = shortage === 1 ? 'Polychrome' : 'Polychromes'
+    pullFeedback.textContent = `Need ${shortage.toLocaleString('en')} more ${currency} to start this search.`
+    const keyframes = { boxShadow: ['0 0 0 2px #ff7467', '0 0 0 2px #ff746700'] }
+    if (!reducedMotion.matches) keyframes.translate = ['0', '-5px', '4px', '-3px', '2px', '0']
+    for (const animation of button.getAnimations()) animation.cancel()
+    button.animate(keyframes, { duration: 340, easing: 'ease-out' })
+  }
+
   async function startPull(request, approvedPolychromes = 0) {
     if (busy) return
-    const { count, selection } = request
+    sounds.unlock()
+    const { button, count, selection } = request
     const prompted = paymentDialog.open
     if (prompted) {
       cancelPayment.disabled = confirmPayment.disabled = true
@@ -288,6 +313,7 @@ export function setupPullPanel(getSelection, updateProfile, showPullScreen) {
 
     if (started) {
       paymentDialog.close()
+      sounds.play('search')
       playIntro()
       return
     }
@@ -300,17 +326,26 @@ export function setupPullPanel(getSelection, updateProfile, showPullScreen) {
       return
     }
     const cost = pullCost(saved, count)
-    if (paymentDialog.open) showPayment(request, cost, true)
-    else if (!prompted && !banner.hidden && cost.polychromes > 0 && cost.polychromes <= saved.polychromes) {
-      showPayment(request, cost)
+    const shortage = cost.polychromes - saved.polychromes
+    if (paymentDialog.open) {
+      showPayment(request, cost, true)
+      if (shortage > 0) rejectPull(confirmPayment, shortage)
+    } else if (!prompted && !banner.hidden) {
+      if (shortage > 0) rejectPull(button, shortage)
+      else if (cost.polychromes > 0) showPayment(request, cost)
     }
   }
 
-  function requestPull(count) {
+  function requestPull(button, count) {
     if (!profile || profile.pending || busy || paymentDialog.open) return
     const cost = pullCost(profile, count)
-    if (cost.polychromes > profile.polychromes) return
-    const request = { count, selection: getSelection() }
+    const shortage = cost.polychromes - profile.polychromes
+    if (shortage > 0) {
+      rejectPull(button, shortage)
+      return
+    }
+    pullFeedback.textContent = ''
+    const request = { button, count, selection: getSelection() }
     if (cost.polychromes) showPayment(request, cost)
     else startPull(request)
   }
@@ -318,12 +353,21 @@ export function setupPullPanel(getSelection, updateProfile, showPullScreen) {
   function advanceReveal(action, moveFocus) {
     if (!profile?.pending) return
     const { batchNumber, reveal } = profile
-    act(() => updateReveal(batchNumber, reveal, action), moveFocus)
+    return act(() => updateReveal(batchNumber, reveal, action), moveFocus)
   }
 
-  cards.forEach((button, index) => button.addEventListener('click', () => {
-    if (button.getAttribute('aria-disabled') === 'true') return
-    advanceReveal(index, false)
+  cards.forEach((button, index) => button.addEventListener('click', async () => {
+    if (!profile?.pending || button.getAttribute('aria-disabled') === 'true') return
+    sounds.unlock()
+    const { batchNumber, reveal } = profile
+    const saved = await advanceReveal(index, false)
+    if (saved?.batchNumber !== batchNumber || saved.reveal.phase !== 'cards' ||
+      saved.reveal.index !== reveal.index || !(saved.reveal.openCards & (1 << index))) return
+
+    sounds.play('flip')
+    if (saved.reveal.openCards === 3) {
+      sounds.play(saved.pending[reveal.index].rank, reducedMotion.matches ? .12 : .22)
+    }
   }))
   advance.addEventListener('click', () => advanceReveal('next'))
   next.addEventListener('click', () => advanceReveal('next'))
@@ -333,7 +377,7 @@ export function setupPullPanel(getSelection, updateProfile, showPullScreen) {
     event.preventDefault()
     finishIntro()
   })
-  for (const [button, count] of pullButtons) button.addEventListener('click', () => requestPull(count))
+  for (const [button, count] of pullButtons) button.addEventListener('click', () => requestPull(button, count))
   cancelPayment.addEventListener('click', () => paymentDialog.close())
   confirmPayment.addEventListener('click', () => {
     if (paymentDialog.open && !confirmPayment.disabled) startPull(payment.request, payment.cost.polychromes)

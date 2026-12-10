@@ -1,7 +1,7 @@
 import { setupCollection } from './collection.js'
 import { exchangeTickets, ticketPrice } from './profile.js'
 
-export function setupPlayerArea(updateProfile) {
+export function setupPlayerArea(updateProfile, sounds) {
   const renderCollection = setupCollection()
   const currency = document.querySelector('#header-polychromes')
   const tapeBalance = document.querySelector('#tickets').closest('.wallet-pill')
@@ -47,7 +47,7 @@ export function setupPlayerArea(updateProfile) {
   }
 
   function animatePurchase() {
-    if (exchange.hidden || reducedMotion.matches) return
+    if (reducedMotion.matches) return
 
     for (const element of [glint, tapeBalance, currency]) {
       for (const animation of element.getAnimations()) animation.cancel()
@@ -66,6 +66,7 @@ export function setupPlayerArea(updateProfile) {
 
   async function buy() {
     if (buyButton.disabled) return
+    sounds.unlock()
     const amount = quantity.valueAsNumber
     buying = true
     syncPurchase()
@@ -84,7 +85,10 @@ export function setupPlayerArea(updateProfile) {
         : 'Your Polychrome balance changed. Choose an available amount.'
       status.classList.toggle('exchange-success', purchased)
       status.hidden = false
-      if (purchased) animatePurchase()
+      if (purchased && !exchange.hidden) {
+        sounds.play('exchange')
+        animatePurchase()
+      }
     } finally {
       buying = false
       syncPurchase()

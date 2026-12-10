@@ -78,6 +78,9 @@
             <span class="banner-menu-label">Shop</span>
           </a>
           <a class="game-button banner-menu-button" href="#pull-details">Details</a>
+          <button class="game-button banner-sound" id="pull-sound" type="button" aria-pressed="false" hidden>
+            Sound <span aria-hidden="true">Off</span>
+          </button>
           <a class="game-button resume-link" id="resume-pull" href="#pull-reward" hidden>Resume pull</a>
           <div class="pull-actions" role="group" aria-label="Spend tickets">
             <button class="pull-button" type="button" id="pull-one" aria-label="Pull ×1" disabled>
@@ -89,6 +92,7 @@
               <span class="pull-label"><span><strong class="pull-emphasis">10</strong> Signal Searches</span></span>
             </button>
           </div>
+          <p id="pull-feedback" class="visually-hidden" role="status"></p>
         </footer>
 
         <dialog class="pull-payment" id="pull-payment" aria-labelledby="pull-payment-heading" aria-describedby="pull-payment-description pull-payment-costs">
@@ -200,9 +204,9 @@
       </section>
 
       <section class="screen reveal-screen" id="card-event" aria-labelledby="card-heading" hidden>
-        <header class="reveal-heading">
-          <h2 id="card-heading" tabindex="-1">Tap to Reveal</h2>
-          <p id="card-instruction"></p>
+        <header class="reveal-heading" aria-live="polite" aria-atomic="true">
+          <h2 id="card-heading" class="rank-text" tabindex="-1">Tap to Reveal</h2>
+          <p><span id="card-instruction"></span> <span id="card-event-guarantee" hidden>· Next card event guarantees SSS.</span></p>
         </header>
         <div class="event-cards">
           <button class="pony-card reveal-card" type="button" id="left-card"></button>
@@ -268,8 +272,10 @@
               <button class="game-button" type="submit" autofocus>Close</button>
             </form>
           </header>
-          <div id="collection-splash-art"></div>
-          <p id="collection-splash-status" role="status" hidden></p>
+          <div class="collection-splash-frame">
+            <div id="collection-splash-art" hidden></div>
+            <p id="collection-splash-status" role="status" hidden></p>
+          </div>
         </dialog>
       </section>
 

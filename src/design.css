@@ -113,10 +113,18 @@
   );
 }
 
-.memory-card-back {
-  background: #302d30 url("./assets/ui/memory-match-sprite.jpg") 32.6590% 35.9777% / 1010.5263% 583.7838% no-repeat;
+.memory-card-back, .memory-card-face {
+  display: grid;
+  place-items: center;
 }
 
-.memory-card-face {
-  background: #302d30 url("./assets/ui/memory-card-face-sprite.png") 35.6808% 40.1588% / 165.1376% 376.7661% no-repeat;
+.memory-card-back { --memory-card-image: url("./assets/ui/memory-card-back.png"); }
+
+.memory-card-back::before, .memory-card-face::before {
+  /* The artist exports each 189 × 183 card on the same 1920 × 1080 canvas. */
+  width: 100%;
+  aspect-ratio: 189 / 183;
+  border-radius: inherit;
+  background: var(--memory-card-image, none) 32.6979% 36.0089% / 1015.8730% auto no-repeat;
+  content: "";
 }

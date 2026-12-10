@@ -3,6 +3,7 @@ import { bannerStorageKey, loadBannerSelection, saveBannerSelection } from './ba
 import { setupBoostSelection } from './boost-selection.js'
 import { characterArt } from './character-art.js'
 import { setupDetails } from './details.js'
+import { setupGameSounds } from './game-sounds.js'
 import { setupMemoryMatch } from './memory-match.js'
 import { setupPlayerArea } from './player-area.js'
 import { createPonyPortrait } from './pony-card.js'
@@ -187,9 +188,10 @@ function getSelection() {
 }
 
 const details = setupDetails(getSelection)
-const renderPulls = setupPullPanel(getSelection, updateProfile, showPullScreen)
-const renderPlayerArea = setupPlayerArea(updateProfile)
-setupMemoryMatch(updateProfile)
+const sounds = setupGameSounds(document.querySelector('#pull-sound'))
+const renderPulls = setupPullPanel(getSelection, updateProfile, showPullScreen, sounds)
+const renderPlayerArea = setupPlayerArea(updateProfile, sounds)
+setupMemoryMatch(updateProfile, sounds)
 
 async function updateProfile(action) {
   let profile

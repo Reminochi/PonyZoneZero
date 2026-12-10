@@ -1,5 +1,11 @@
 import { memoryReward, rewardMemoryMatch } from './profile.js'
 
+const bangbooArt = Object.values(import.meta.glob('../bangboo/*.png', {
+  eager: true,
+  import: 'default',
+  query: '?url',
+}))
+
 const symbols = [
   { name: 'Star', glyph: '✦', color: '#ffd653' },
   { name: 'Moon', glyph: '☾', color: '#cfb9ff' },
@@ -9,24 +15,31 @@ const symbols = [
   { name: 'Heart', glyph: '♥', color: '#ff856c' },
 ]
 
-function shuffleDeck() {
-  const deck = [...symbols, ...symbols]
-  for (let index = deck.length - 1; index > 0; index--) {
+function shuffle(items) {
+  for (let index = items.length - 1; index > 0; index--) {
     const other = Math.floor(Math.random() * (index + 1))
-    const card = deck[index]
-    deck[index] = deck[other]
-    deck[other] = card
+    const item = items[index]
+    items[index] = items[other]
+    items[other] = item
   }
-  return deck
+  return items
 }
 
-export function setupMemoryMatch(updateProfile) {
+function shuffleDeck() {
+  const portraits = shuffle([...bangbooArt])
+  const pairs = symbols.map((symbol, index) => ({ ...symbol, portrait: portraits[index] }))
+  return shuffle([...pairs, ...pairs])
+}
+
+export function setupMemoryMatch(updateProfile, sounds) {
+  const screen = document.querySelector('#memory-match')
   const grid = document.querySelector('#memory-grid')
   const status = document.querySelector('#memory-status')
   const earned = document.querySelector('#memory-earned')
   const restart = document.querySelector('#new-round')
   const retry = document.querySelector('#retry-payout')
   const payout = memoryReward.toLocaleString('en')
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
   let deck
   let cards
   let first
@@ -52,6 +65,7 @@ export function setupMemoryMatch(updateProfile) {
       face.className = 'memory-card-face'
       emblem.className = 'memory-emblem'
       if (pair) {
+        if (pair.portrait) face.style.setProperty('--memory-card-image', `url("${pair.portrait}")`)
         emblem.textContent = pair.glyph
         emblem.style.setProperty('--emblem-color', pair.color)
       }
@@ -91,6 +105,7 @@ export function setupMemoryMatch(updateProfile) {
     if (profile) {
       earned.textContent = payout
       earned.classList.add('is-paid')
+      if (!screen.hidden) sounds.play('memoryReward')
     }
     status.textContent = profile ? `All pairs found. You earned ${payout} Polychromes.` : 'Reward could not be saved. Try again.'
     paying = false
@@ -100,6 +115,8 @@ export function setupMemoryMatch(updateProfile) {
   function flip(index) {
     const button = cards[index]
     if (button.disabled || mismatchTimer || button.dataset.state !== 'hidden') return
+    sounds.unlock()
+    sounds.play('flip')
     setCard(index, 'open')
     if (first === null) {
       first = index
@@ -108,6 +125,7 @@ export function setupMemoryMatch(updateProfile) {
 
     const previous = first
     first = null
+    const cueDelay = reducedMotion.matches ? 0 : .18
     if (deck[previous] === deck[index]) {
       setCard(previous, 'matched')
       setCard(index, 'matched')
@@ -116,11 +134,12 @@ export function setupMemoryMatch(updateProfile) {
       if (matched === symbols.length) {
         rewardDue = true
         payReward()
-      }
+      } else sounds.play('memoryMatch', cueDelay)
       return
     }
     setCard(previous, 'miss')
     setCard(index, 'miss')
+    sounds.play('memoryMiss', cueDelay)
     mismatchTimer = setTimeout(() => {
       setCard(previous, 'hidden')
       setCard(index, 'hidden')
@@ -146,5 +165,8 @@ export function setupMemoryMatch(updateProfile) {
   document.querySelector('#memory-prize').textContent = `×${payout}`
   renderBoard()
   restart.addEventListener('click', start)
-  retry.addEventListener('click', payReward)
+  retry.addEventListener('click', () => {
+    sounds.unlock()
+    payReward()
+  })
 }
