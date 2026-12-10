@@ -123,9 +123,9 @@
   place-items: center;
 }
 
-.memory-card-back { --memory-card-image: url("./assets/ui/memory-card-back.png"); }
+.memory-card-back, .arcade-memory { --memory-card-image: url("./assets/ui/memory-card-back.png"); }
 
-.memory-card-back::before, .memory-card-face::before {
+.memory-card-back::before, .memory-card-face::before, .arcade-memory::before {
   /* The artist exports each 189 × 183 card on the same 1920 × 1080 canvas. */
   width: 100%;
   aspect-ratio: 189 / 183;

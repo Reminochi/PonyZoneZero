@@ -20,6 +20,8 @@ import './style.css'
 const stage = document.querySelector('.game-stage')
 const screens = [...document.querySelectorAll('.screen')]
 const pullScreens = ['card-event', 'pull-reward', 'pull-results']
+const arcadeGames = new Set(Array.from(document.querySelectorAll('.arcade-game'), link => link.hash.slice(1)))
+const backLink = document.querySelector('.back-link')
 const name = document.querySelector('#target-name')
 const attribute = document.querySelector('#target-attribute')
 const specialty = document.querySelector('#target-specialty')
@@ -53,6 +55,9 @@ function showScreen() {
   for (const dialog of previousScreen.querySelectorAll('dialog[open]')) dialog.close()
   for (const panel of screens) panel.hidden = panel.id !== screen
   stage.dataset.screen = screen
+  const returnToArcade = arcadeGames.has(screen)
+  backLink.href = returnToArcade ? '#arcade' : '#signal-search'
+  backLink.firstElementChild.textContent = returnToArcade ? 'Arcade' : 'Signal Search'
   if (screen === 'pull-details') details.open()
   if (screen === 'boost-selection') openBoostSelection(boostIds)
   if (screen === 'signal-search' && previousScreen.id === 'boost-selection') {

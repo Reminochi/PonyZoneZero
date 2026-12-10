@@ -15,6 +15,9 @@
         <a class="back-link" href="#signal-search">
           <span class="visually-hidden">Signal Search</span>
         </a>
+        <button class="game-button banner-sound" id="pull-sound" type="button" aria-pressed="false" hidden>
+          Sound <span aria-hidden="true">Off</span>
+        </button>
         <div class="wallet" aria-label="Balances">
           <span class="wallet-pill">
             <span class="visually-hidden">Polychromes</span><strong id="header-polychromes">…</strong>
@@ -78,10 +81,8 @@
             <span class="banner-menu-icon" data-icon="shop" aria-hidden="true"></span>
             <span class="banner-menu-label">Shop</span>
           </a>
+          <a class="game-button banner-menu-button" href="#arcade">Arcade</a>
           <a class="game-button banner-menu-button" href="#pull-details">Details</a>
-          <button class="game-button banner-sound" id="pull-sound" type="button" aria-pressed="false" hidden>
-            Sound <span aria-hidden="true">Off</span>
-          </button>
           <a class="game-button resume-link" id="resume-pull" href="#pull-reward" hidden>Resume pull</a>
           <div class="pull-actions" role="group" aria-label="Spend tickets">
             <button class="pull-button" type="button" id="pull-one" aria-label="Pull ×1" disabled>
@@ -294,15 +295,53 @@
         </dialog>
       </section>
 
+      <section class="screen menu-screen" id="arcade" aria-labelledby="arcade-heading" hidden>
+        <div class="arcade-frame menu-frame">
+          <header class="arcade-header">
+            <h2 id="arcade-heading" tabindex="-1">Arcade</h2>
+            <a class="game-button" href="#exchange">Exchange</a>
+          </header>
+          <ul class="arcade-games" role="list">
+            <li>
+              <a class="arcade-game" href="#memory-match">
+                <span class="arcade-art arcade-memory" aria-hidden="true"></span>
+                <div><h3>Bangboo Memory Match</h3><p>Match all six pairs to claim 2,400 Polychromes.</p></div>
+                <span class="chevron" aria-hidden="true"></span>
+              </a>
+            </li>
+            <li>
+              <a class="arcade-game" href="#roulette">
+                <span class="arcade-art arcade-roulette" aria-hidden="true"></span>
+                <div><h3>Prize Roulette</h3><p>Spend 100 Polychromes to spin the 3×4 prize board.</p></div>
+                <span class="chevron" aria-hidden="true"></span>
+              </a>
+            </li>
+            <li>
+              <a class="arcade-game" href="#basket-catch">
+                <span class="arcade-art arcade-basket" aria-hidden="true"><span class="currency-icon currency-chrome"></span></span>
+                <div><h3>Basket Catch</h3><p>Catch prizes and dodge hazards in a 30-second round.</p></div>
+                <span class="chevron" aria-hidden="true"></span>
+              </a>
+            </li>
+            <li>
+              <a class="arcade-game" href="#minesweeper">
+                <span class="arcade-art arcade-mines" aria-hidden="true"><span>2</span><span>⚑</span></span>
+                <div><h3>Minesweeper</h3><p>Clear a 5×5 or 8×8 minefield to earn Polychromes.</p></div>
+                <span class="chevron" aria-hidden="true"></span>
+              </a>
+            </li>
+            <li>
+              <a class="arcade-game" href="#tic-tac-toe">
+                <span class="arcade-art arcade-ttt" aria-hidden="true"><span></span><span></span></span>
+                <div><h3>Tic-Tac-Toe</h3><p>Play against the computer on Easy, Medium, or Hard.</p></div>
+                <span class="chevron" aria-hidden="true"></span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+
       <section class="screen menu-screen" id="exchange" aria-labelledby="exchange-heading" hidden>
-        <nav class="side-menu shop-menu" aria-label="Shop">
-          <a class="game-button rail-button" href="#memory-match" aria-label="Polychromes — Memory Match">Polychromes</a>
-          <a class="game-button rail-button" href="#exchange" aria-label="Encrypted Master Tape — Exchange" aria-current="page">Encrypted Master Tape</a>
-          <a class="game-button rail-button" href="#roulette">Prize Roulette</a>
-          <a class="game-button rail-button" href="#basket-catch">Basket Catch</a>
-          <a class="game-button rail-button" href="#minesweeper">Minesweeper</a>
-          <a class="game-button rail-button" href="#tic-tac-toe">Tic-Tac-Toe</a>
-        </nav>
         <div class="exchange-frame menu-frame">
           <div class="exchange-copy">
             <h2 id="exchange-heading" tabindex="-1">Exchange</h2>
@@ -337,14 +376,6 @@
       </section>
 
       <section class="screen menu-screen" id="memory-match" aria-labelledby="memory-heading" hidden>
-        <nav class="side-menu shop-menu" aria-label="Shop">
-          <a class="game-button rail-button" href="#memory-match" aria-label="Polychromes — Memory Match" aria-current="page">Polychromes</a>
-          <a class="game-button rail-button" href="#exchange" aria-label="Encrypted Master Tape — Exchange">Encrypted Master Tape</a>
-          <a class="game-button rail-button" href="#roulette">Prize Roulette</a>
-          <a class="game-button rail-button" href="#basket-catch">Basket Catch</a>
-          <a class="game-button rail-button" href="#minesweeper">Minesweeper</a>
-          <a class="game-button rail-button" href="#tic-tac-toe">Tic-Tac-Toe</a>
-        </nav>
         <div class="memory-frame menu-frame">
           <header class="memory-header">
             <span class="memory-mascot" aria-hidden="true"></span>
@@ -377,14 +408,6 @@
       </section>
 
       <section class="screen menu-screen" id="roulette" aria-labelledby="roulette-heading" hidden>
-        <nav class="side-menu shop-menu" aria-label="Shop">
-          <a class="game-button rail-button" href="#memory-match" aria-label="Polychromes — Memory Match">Polychromes</a>
-          <a class="game-button rail-button" href="#exchange" aria-label="Encrypted Master Tape — Exchange">Encrypted Master Tape</a>
-          <a class="game-button rail-button" href="#roulette" aria-current="page">Prize Roulette</a>
-          <a class="game-button rail-button" href="#basket-catch">Basket Catch</a>
-          <a class="game-button rail-button" href="#minesweeper">Minesweeper</a>
-          <a class="game-button rail-button" href="#tic-tac-toe">Tic-Tac-Toe</a>
-        </nav>
         <div class="roulette-frame menu-frame">
           <header class="roulette-header">
             <h2 id="roulette-heading" tabindex="-1"><span>Prize</span> Roulette</h2>
@@ -406,14 +429,6 @@
         </div>
       </section>
       <section class="screen menu-screen" id="basket-catch" aria-labelledby="basket-heading" hidden>
-        <nav class="side-menu shop-menu" aria-label="Shop">
-          <a class="game-button rail-button" href="#memory-match" aria-label="Polychromes — Memory Match">Polychromes</a>
-          <a class="game-button rail-button" href="#exchange" aria-label="Encrypted Master Tape — Exchange">Encrypted Master Tape</a>
-          <a class="game-button rail-button" href="#roulette">Prize Roulette</a>
-          <a class="game-button rail-button" href="#basket-catch" aria-current="page">Basket Catch</a>
-          <a class="game-button rail-button" href="#minesweeper">Minesweeper</a>
-          <a class="game-button rail-button" href="#tic-tac-toe">Tic-Tac-Toe</a>
-        </nav>
         <div class="basket-frame menu-frame">
           <header class="basket-header">
             <h2 id="basket-heading" tabindex="-1"><span>Basket</span> Catch</h2>
@@ -446,14 +461,6 @@
         </div>
       </section>
       <section class="screen menu-screen" id="minesweeper" aria-labelledby="mines-heading" hidden>
-        <nav class="side-menu shop-menu" aria-label="Shop">
-          <a class="game-button rail-button" href="#memory-match" aria-label="Polychromes — Memory Match">Polychromes</a>
-          <a class="game-button rail-button" href="#exchange" aria-label="Encrypted Master Tape — Exchange">Encrypted Master Tape</a>
-          <a class="game-button rail-button" href="#roulette">Prize Roulette</a>
-          <a class="game-button rail-button" href="#basket-catch">Basket Catch</a>
-          <a class="game-button rail-button" href="#minesweeper" aria-current="page">Minesweeper</a>
-          <a class="game-button rail-button" href="#tic-tac-toe">Tic-Tac-Toe</a>
-        </nav>
         <div class="mines-frame menu-frame">
           <header class="mines-header">
             <h2 id="mines-heading" tabindex="-1"><span>Mine</span>sweeper</h2>
@@ -482,14 +489,6 @@
         </div>
       </section>
       <section class="screen menu-screen" id="tic-tac-toe" aria-labelledby="ttt-heading" hidden>
-        <nav class="side-menu shop-menu" aria-label="Shop">
-          <a class="game-button rail-button" href="#memory-match" aria-label="Polychromes — Memory Match">Polychromes</a>
-          <a class="game-button rail-button" href="#exchange" aria-label="Encrypted Master Tape — Exchange">Encrypted Master Tape</a>
-          <a class="game-button rail-button" href="#roulette">Prize Roulette</a>
-          <a class="game-button rail-button" href="#basket-catch">Basket Catch</a>
-          <a class="game-button rail-button" href="#minesweeper">Minesweeper</a>
-          <a class="game-button rail-button" href="#tic-tac-toe" aria-current="page">Tic-Tac-Toe</a>
-        </nav>
         <div class="ttt-frame menu-frame">
           <header class="ttt-header">
             <h2 id="ttt-heading" tabindex="-1"><span>Tic-Tac</span>-Toe</h2>
