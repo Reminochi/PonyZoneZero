@@ -1,5 +1,6 @@
 import { resolvePulls } from './pulls.js'
 import { drawRoulettePrize, rouletteCost, roulettePrizes } from './roulette-prizes.js'
+import { minefields } from './minesweeper-board.js'
 
 const storeName = 'profiles'
 const historyStore = 'pullHistory'
@@ -231,6 +232,13 @@ export function rewardBasketCatch(score) {
   return accessProfile(profile => {
     profile.polychromes += score
     profile.basketBest = Math.max(profile.basketBest ?? 0, score)
+    return true
+  })
+}
+
+export function rewardMinesweeper(size) {
+  return accessProfile(profile => {
+    profile.polychromes += minefields[size].reward
     return true
   })
 }

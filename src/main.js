@@ -6,6 +6,7 @@ import { characterArt } from './character-art.js'
 import { setupDetails } from './details.js'
 import { setupGameSounds } from './game-sounds.js'
 import { setupMemoryMatch } from './memory-match.js'
+import { setupMinesweeper } from './minesweeper.js'
 import { setupPlayerArea } from './player-area.js'
 import { createPonyPortrait } from './pony-card.js'
 import { loadProfile } from './profile.js'
@@ -197,6 +198,7 @@ const renderPlayerArea = setupPlayerArea(updateProfile, sounds)
 setupMemoryMatch(updateProfile, sounds)
 const renderRoulette = setupRoulette(updateProfile, sounds)
 const basketCatch = setupBasketCatch(updateProfile, sounds)
+setupMinesweeper(updateProfile, sounds)
 
 async function updateProfile(action) {
   let profile

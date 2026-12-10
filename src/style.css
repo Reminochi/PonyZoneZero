@@ -1303,7 +1303,7 @@ details[open] > .circle-button,
 
 #exchange-status.exchange-success { color: var(--yellow); }
 
-.memory-frame, .roulette-frame, .basket-frame {
+.memory-frame, .roulette-frame, .basket-frame, .mines-frame {
   --yellow: #ffd653;
   inset: 15.63% 8.23% 15.46% 27.55%;
   display: grid;
@@ -1312,7 +1312,7 @@ details[open] > .circle-button,
   background: #110c10;
 }
 
-.memory-header, .roulette-header, .basket-header {
+.memory-header, .roulette-header, .basket-header, .mines-header {
   position: relative;
   display: grid;
   align-content: center;
@@ -1331,7 +1331,7 @@ details[open] > .circle-button,
   padding-inline-start: calc(var(--mascot-width) + .45rem);
 }
 
-.roulette-header, .basket-header { padding-inline: clamp(16px, calc(1.9 * var(--stage-unit)), 37px); }
+.roulette-header, .basket-header, .mines-header { padding-inline: clamp(16px, calc(1.9 * var(--stage-unit)), 37px); }
 
 .memory-mascot {
   position: absolute;
@@ -1339,22 +1339,22 @@ details[open] > .circle-button,
   width: var(--mascot-width);
 }
 
-:is(.memory-header, .roulette-header, .basket-header) h2 {
+:is(.memory-header, .roulette-header, .basket-header, .mines-header) h2 {
   font-size: clamp(1.05rem, calc(2.87 * var(--stage-unit)), 3.45rem);
   line-height: 1.03;
   text-transform: uppercase;
 }
 
-:is(.memory-header, .roulette-header, .basket-header) h2 span { color: var(--yellow); }
+:is(.memory-header, .roulette-header, .basket-header, .mines-header) h2 span { color: var(--yellow); }
 
-:is(.memory-header, .roulette-header, .basket-header) p {
+:is(.memory-header, .roulette-header, .basket-header, .mines-header) p {
   font-size: clamp(.72rem, calc(1.42 * var(--stage-unit)), 1.7rem);
   font-weight: 700;
   letter-spacing: .025em;
   line-height: 1.2;
 }
 
-.memory-board, .roulette-board, .basket-board {
+.memory-board, .roulette-board, .basket-board, .mines-board {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
   min-height: 0;
@@ -1774,6 +1774,89 @@ details[open] > .circle-button,
 .basket-legend strong { color: #ffe4a4; white-space: nowrap; }
 #basket-controls-hint { color: var(--muted); font-size: .9em; text-align: center; }
 #basket-action { min-height: 40px; touch-action: manipulation; }
+
+.mines-field {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  container-type: size;
+}
+
+.mines-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--mine-size), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--mine-size), minmax(0, 1fr));
+  gap: clamp(2px, calc(.33 * var(--stage-unit)), 6px);
+  width: min(100%, 100cqh);
+  aspect-ratio: 1;
+  padding: clamp(4px, calc(.64 * var(--stage-unit)), 12px);
+  border: 2px solid #4b464f;
+  border-radius: clamp(9px, calc(1.12 * var(--stage-unit)), 22px);
+  background: #151218;
+}
+
+.mine-tile {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 1px solid #5e5664;
+  border-radius: clamp(3px, .6cqw, 10px);
+  background: linear-gradient(#39333e, #29242f);
+  box-shadow: inset 0 -2px #1b1620;
+  color: #fff;
+  font-size: clamp(.78rem, calc(13cqw / var(--mine-size)), 2.2rem);
+  font-weight: 800;
+  touch-action: manipulation;
+}
+
+.mine-tile[aria-disabled="true"] { cursor: default; }
+.mine-tile[data-state="covered"]:hover { border-color: #d9b869; background: #48404b; }
+.mine-tile:focus-visible { z-index: 1; outline: 2px solid #fff2b0; outline-offset: 1px; }
+.mine-tile[data-state="open"] { border-color: #3f3943; background: #1a1820; box-shadow: none; }
+.mine-tile[data-count="1"] { color: #9edaff; }
+.mine-tile[data-count="2"] { color: #a9eea3; }
+.mine-tile[data-count="3"] { color: #ffa299; }
+.mine-tile:is([data-count="4"], [data-count="5"]) { color: #e1b5ff; }
+.mine-tile[data-state="flagged"] { border-color: #a18a4e; background: #423623; color: #ffdf69; }
+.mine-tile:is([data-state="mine"], [data-state="wrong-flag"]) { border-color: #955755; background: #3f272e; color: #ffb3a8; }
+.mine-tile[data-state="hit"] { border-color: #ffd1b6; background: #b94335; color: #fff; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .mine-tile[data-state="hit"] { animation: mine-hit .32s ease-out; }
+  @keyframes mine-hit {
+    from { box-shadow: 0 0 10px #ff936b; scale: .89; }
+  }
+}
+
+.mines-controls {
+  display: grid;
+  align-content: center;
+  gap: clamp(5px, calc(.63 * var(--stage-unit)), 12px);
+  min-width: 0;
+  font-size: clamp(.72rem, var(--stage-unit), 1.15rem);
+}
+
+.mines-modes { display: grid; grid-template-columns: 1fr 1fr; gap: .4em; }
+.mines-modes .game-button, .mines-controls > .game-button { min-height: 36px; }
+.mines-stats {
+  display: grid;
+  gap: .26em;
+  margin: 0;
+  padding: .53em .68em;
+  border: 1px solid #59505d;
+  border-radius: .55em;
+  background: #211c25;
+}
+
+.mines-stats > div { display: flex; justify-content: space-between; align-items: center; gap: .25em; }
+.mines-stats dt { color: var(--muted); }
+.mines-stats dd { display: flex; align-items: center; gap: .27em; margin: 0; font-weight: 800; font-variant-numeric: tabular-nums; }
+.mines-stats .currency-icon { width: 1.28em; }
+#mines-status { min-height: 2lh; color: #ffe6a1; font-weight: 650; }
+#mines-hint { color: var(--muted); font-size: .89em; }
 
 .details-frame {
   inset: 13.7% 5% 7.3%;
@@ -2410,6 +2493,7 @@ details[open] > .circle-button,
   .side-menu .rail-button { flex: 1; min-width: 0; min-height: 42px; border-radius: 7px; }
   .shop-menu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .shop-menu .rail-button { padding-inline: .15em; font-size: clamp(.73rem, 3cqw, 1.1rem); }
+  .shop-menu .rail-button:nth-child(odd):last-child { grid-column: 1 / -1; }
 
   .menu-frame {
     position: relative;
@@ -2451,10 +2535,17 @@ details[open] > .circle-button,
   }
   #buy-tickets { position: static; min-height: 28px; font-size: clamp(.72rem, 4.7cqw, 1.65rem); }
 
-  .memory-frame, .roulette-frame, .basket-frame { grid-template-rows: auto auto; padding: 0; }
+  .memory-frame, .roulette-frame, .basket-frame, .mines-frame { grid-template-rows: auto auto; padding: 0; }
   .memory-header { --mascot-width: clamp(54px, 20cqw, 112px); }
-  :is(.memory-header, .roulette-header, .basket-header) h2 { font-size: clamp(1.05rem, 4.5cqw, 2.15rem); }
-  .memory-board, .roulette-board, .basket-board { grid-template-columns: minmax(0, 1fr); }
+  :is(.memory-header, .roulette-header, .basket-header, .mines-header) h2 { font-size: clamp(1.05rem, 4.5cqw, 2.15rem); }
+  .memory-board, .roulette-board, .basket-board, .mines-board { grid-template-columns: minmax(0, 1fr); }
+  .mines-board { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .mines-controls { display: contents; }
+  .mines-field { grid-column: 1 / -1; container-type: normal; }
+  .mines-grid { width: min(100%, 450px); }
+  .mine-tile { font-size: clamp(.86rem, 4.2cqw, 1.8rem); }
+  .mines-modes, #mines-flag-mode { order: -2; }
+  .mines-stats, #mines-status, #mines-reset, #mines-hint { grid-column: 1 / -1; }
   .basket-board { gap: 8px; }
   .basket-controls { display: contents; }
   .basket-stats { order: -2; grid-template-columns: repeat(4, minmax(0, 1fr)); }

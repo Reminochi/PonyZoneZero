@@ -285,6 +285,7 @@
           <a class="game-button rail-button" href="#exchange" aria-label="Encrypted Master Tape — Exchange" aria-current="page">Encrypted Master Tape</a>
           <a class="game-button rail-button" href="#roulette">Prize Roulette</a>
           <a class="game-button rail-button" href="#basket-catch">Basket Catch</a>
+          <a class="game-button rail-button" href="#minesweeper">Minesweeper</a>
         </nav>
         <div class="exchange-frame menu-frame">
           <div class="exchange-copy">
@@ -325,6 +326,7 @@
           <a class="game-button rail-button" href="#exchange" aria-label="Encrypted Master Tape — Exchange">Encrypted Master Tape</a>
           <a class="game-button rail-button" href="#roulette">Prize Roulette</a>
           <a class="game-button rail-button" href="#basket-catch">Basket Catch</a>
+          <a class="game-button rail-button" href="#minesweeper">Minesweeper</a>
         </nav>
         <div class="memory-frame menu-frame">
           <header class="memory-header">
@@ -363,6 +365,7 @@
           <a class="game-button rail-button" href="#exchange" aria-label="Encrypted Master Tape — Exchange">Encrypted Master Tape</a>
           <a class="game-button rail-button" href="#roulette" aria-current="page">Prize Roulette</a>
           <a class="game-button rail-button" href="#basket-catch">Basket Catch</a>
+          <a class="game-button rail-button" href="#minesweeper">Minesweeper</a>
         </nav>
         <div class="roulette-frame menu-frame">
           <header class="roulette-header">
@@ -390,6 +393,7 @@
           <a class="game-button rail-button" href="#exchange" aria-label="Encrypted Master Tape — Exchange">Encrypted Master Tape</a>
           <a class="game-button rail-button" href="#roulette">Prize Roulette</a>
           <a class="game-button rail-button" href="#basket-catch" aria-current="page">Basket Catch</a>
+          <a class="game-button rail-button" href="#minesweeper">Minesweeper</a>
         </nav>
         <div class="basket-frame menu-frame">
           <header class="basket-header">
@@ -418,6 +422,41 @@
               </ul>
               <button class="game-button accent" id="basket-action" type="button" disabled>Start</button>
               <p id="basket-controls-hint">Move with ← →, A / D, or drag on the field.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="screen menu-screen" id="minesweeper" aria-labelledby="mines-heading" hidden>
+        <nav class="side-menu shop-menu" aria-label="Shop">
+          <a class="game-button rail-button" href="#memory-match" aria-label="Polychromes — Memory Match">Polychromes</a>
+          <a class="game-button rail-button" href="#exchange" aria-label="Encrypted Master Tape — Exchange">Encrypted Master Tape</a>
+          <a class="game-button rail-button" href="#roulette">Prize Roulette</a>
+          <a class="game-button rail-button" href="#basket-catch">Basket Catch</a>
+          <a class="game-button rail-button" href="#minesweeper" aria-current="page">Minesweeper</a>
+        </nav>
+        <div class="mines-frame menu-frame">
+          <header class="mines-header">
+            <h2 id="mines-heading" tabindex="-1"><span>Mine</span>sweeper</h2>
+            <p>Clear every safe tile to earn Polychromes.</p>
+          </header>
+          <div class="mines-board">
+            <div class="mines-field">
+              <div class="mines-grid" id="mines-grid" role="group" aria-label="Minefield" aria-describedby="mines-hint"></div>
+            </div>
+            <div class="mines-controls">
+              <div class="mines-modes" role="group" aria-label="Board size">
+                <button class="game-button" type="button" data-mine-size="5" aria-pressed="true">5 × 5</button>
+                <button class="game-button" type="button" data-mine-size="8" aria-pressed="false">8 × 8</button>
+              </div>
+              <dl class="mines-stats">
+                <div><dt>Flags left</dt><dd id="mines-flags"></dd></div>
+                <div><dt>Safe tiles left</dt><dd id="mines-safe"></dd></div>
+                <div><dt>Reward</dt><dd><span class="currency-icon currency-chrome" aria-hidden="true"></span><span id="mines-reward"></span><span class="visually-hidden"> Polychromes</span></dd></div>
+              </dl>
+              <button class="game-button" id="mines-flag-mode" type="button" aria-pressed="false"><span aria-hidden="true">⚑</span> Flag mode</button>
+              <p id="mines-status" role="status"></p>
+              <button class="game-button accent" id="mines-reset" type="button">New game</button>
+              <p id="mines-hint">Right-click or press F to flag a tile. On touch, use Flag mode.</p>
             </div>
           </div>
         </div>
