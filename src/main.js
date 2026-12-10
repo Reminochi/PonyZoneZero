@@ -12,6 +12,7 @@ import { createPonyPortrait } from './pony-card.js'
 import { loadProfile } from './profile.js'
 import { setupPullPanel } from './pull-panel.js'
 import { setupRoulette } from './roulette.js'
+import { setupTicTacToe } from './tic-tac-toe.js'
 import './design.css'
 import './style.css'
 
@@ -199,6 +200,7 @@ setupMemoryMatch(updateProfile, sounds)
 const renderRoulette = setupRoulette(updateProfile, sounds)
 const basketCatch = setupBasketCatch(updateProfile, sounds)
 setupMinesweeper(updateProfile, sounds)
+const renderTicTacToe = setupTicTacToe(updateProfile, sounds)
 
 async function updateProfile(action) {
   let profile
@@ -216,6 +218,7 @@ async function updateProfile(action) {
   renderPlayerArea(profile)
   renderRoulette(profile)
   basketCatch.render(profile)
+  renderTicTacToe(profile)
   details.render(profile)
   showScreen()
   return profile

@@ -286,6 +286,7 @@
           <a class="game-button rail-button" href="#roulette">Prize Roulette</a>
           <a class="game-button rail-button" href="#basket-catch">Basket Catch</a>
           <a class="game-button rail-button" href="#minesweeper">Minesweeper</a>
+          <a class="game-button rail-button" href="#tic-tac-toe">Tic-Tac-Toe</a>
         </nav>
         <div class="exchange-frame menu-frame">
           <div class="exchange-copy">
@@ -327,6 +328,7 @@
           <a class="game-button rail-button" href="#roulette">Prize Roulette</a>
           <a class="game-button rail-button" href="#basket-catch">Basket Catch</a>
           <a class="game-button rail-button" href="#minesweeper">Minesweeper</a>
+          <a class="game-button rail-button" href="#tic-tac-toe">Tic-Tac-Toe</a>
         </nav>
         <div class="memory-frame menu-frame">
           <header class="memory-header">
@@ -366,6 +368,7 @@
           <a class="game-button rail-button" href="#roulette" aria-current="page">Prize Roulette</a>
           <a class="game-button rail-button" href="#basket-catch">Basket Catch</a>
           <a class="game-button rail-button" href="#minesweeper">Minesweeper</a>
+          <a class="game-button rail-button" href="#tic-tac-toe">Tic-Tac-Toe</a>
         </nav>
         <div class="roulette-frame menu-frame">
           <header class="roulette-header">
@@ -394,6 +397,7 @@
           <a class="game-button rail-button" href="#roulette">Prize Roulette</a>
           <a class="game-button rail-button" href="#basket-catch" aria-current="page">Basket Catch</a>
           <a class="game-button rail-button" href="#minesweeper">Minesweeper</a>
+          <a class="game-button rail-button" href="#tic-tac-toe">Tic-Tac-Toe</a>
         </nav>
         <div class="basket-frame menu-frame">
           <header class="basket-header">
@@ -433,6 +437,7 @@
           <a class="game-button rail-button" href="#roulette">Prize Roulette</a>
           <a class="game-button rail-button" href="#basket-catch">Basket Catch</a>
           <a class="game-button rail-button" href="#minesweeper" aria-current="page">Minesweeper</a>
+          <a class="game-button rail-button" href="#tic-tac-toe">Tic-Tac-Toe</a>
         </nav>
         <div class="mines-frame menu-frame">
           <header class="mines-header">
@@ -457,6 +462,41 @@
               <p id="mines-status" role="status"></p>
               <button class="game-button accent" id="mines-reset" type="button">New game</button>
               <p id="mines-hint">Right-click or press F to flag a tile. On touch, use Flag mode.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="screen menu-screen" id="tic-tac-toe" aria-labelledby="ttt-heading" hidden>
+        <nav class="side-menu shop-menu" aria-label="Shop">
+          <a class="game-button rail-button" href="#memory-match" aria-label="Polychromes — Memory Match">Polychromes</a>
+          <a class="game-button rail-button" href="#exchange" aria-label="Encrypted Master Tape — Exchange">Encrypted Master Tape</a>
+          <a class="game-button rail-button" href="#roulette">Prize Roulette</a>
+          <a class="game-button rail-button" href="#basket-catch">Basket Catch</a>
+          <a class="game-button rail-button" href="#minesweeper">Minesweeper</a>
+          <a class="game-button rail-button" href="#tic-tac-toe" aria-current="page">Tic-Tac-Toe</a>
+        </nav>
+        <div class="ttt-frame menu-frame">
+          <header class="ttt-header">
+            <h2 id="ttt-heading" tabindex="-1"><span>Tic-Tac</span>-Toe</h2>
+            <p>You play X. Get three in a row to win.</p>
+          </header>
+          <div class="ttt-board">
+            <div class="ttt-field">
+              <div class="ttt-grid" id="ttt-grid" role="group" aria-label="Tic-Tac-Toe board" aria-describedby="ttt-status"></div>
+            </div>
+            <div class="ttt-controls">
+              <div class="ttt-difficulties" role="group" aria-label="Difficulty. Rewards in Polychromes">
+                <button class="game-button" type="button" data-ttt-mode="easy">Easy <span class="ttt-mode-payout"></span></button>
+                <button class="game-button" type="button" data-ttt-mode="medium">Medium <span class="ttt-mode-payout"></span></button>
+                <button class="game-button" type="button" data-ttt-mode="hard">Hard <span class="ttt-mode-payout"></span></button>
+              </div>
+              <dl class="ttt-stats" aria-label="Round statistics">
+                <div><dt>Wins</dt><dd data-ttt-stat="win">0</dd></div>
+                <div><dt>Draws</dt><dd data-ttt-stat="draw">0</dd></div>
+                <div><dt>Losses</dt><dd data-ttt-stat="loss">0</dd></div>
+              </dl>
+              <p id="ttt-status" role="status"></p>
+              <button class="game-button accent" id="ttt-reset" type="button">New round</button>
             </div>
           </div>
         </div>

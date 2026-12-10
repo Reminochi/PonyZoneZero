@@ -1,6 +1,7 @@
 import { resolvePulls } from './pulls.js'
 import { drawRoulettePrize, rouletteCost, roulettePrizes } from './roulette-prizes.js'
 import { minefields } from './minesweeper-board.js'
+import { ticTacToeRewards } from './tic-tac-toe-board.js'
 
 const storeName = 'profiles'
 const historyStore = 'pullHistory'
@@ -239,6 +240,15 @@ export function rewardBasketCatch(score) {
 export function rewardMinesweeper(size) {
   return accessProfile(profile => {
     profile.polychromes += minefields[size].reward
+    return true
+  })
+}
+
+export function recordTicTacToeRound(mode, outcome) {
+  return accessProfile(profile => {
+    const stats = profile.ticTacToe ??= { win: 0, draw: 0, loss: 0 }
+    stats[outcome]++
+    profile.polychromes += ticTacToeRewards[mode][outcome]
     return true
   })
 }
