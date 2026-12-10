@@ -73,6 +73,7 @@ function renderTarget() {
   attribute.textContent = target.attribute
   attribute.dataset.attribute = target.attribute
   specialty.textContent = target.specialty
+  portrait.dataset.character = target.id
   portrait.hidden = !art
   if (art) portrait.src = art
 }

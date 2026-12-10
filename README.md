@@ -48,7 +48,7 @@ Open **Details** for banner rules, next-pull odds, and each character’s attrib
 
 The game uses HTML, CSS, vanilla JavaScript, and Vite. Progress is saved in the current browser. Reloading during a pull resumes the current reveal, including any open cards. A Memory Match board starts fresh after a reload, and completed payouts stay in the wallet.
 
-The playable roster contains five SSS targets, 31 S ponies, and 15 A ponies. Miyabi currently has a portrait and splash illustration.
+The playable roster contains five SSS targets, 31 S ponies, and 15 A ponies. All five SSS targets have a portrait and splash illustration.
 
 Attributes and specialties use the [ZZZ 3.4 agent list](https://timesaver.gg/blog/zzz-characters-list) and the [official 3.4 update notes](https://zenless.hoyoverse.com/en-us/news/167559).
 
@@ -63,6 +63,6 @@ The build loads artwork from `src/assets`. Local working copies of reference ima
 | `src/assets/fonts` | Montserrat files under the [SIL Open Font License](public/licenses/montserrat-OFL.txt) |
 | `src/assets/characters` | One folder per pony ID from the roster |
 
-Add a character’s art in its ID folder with lowercase filenames. A portrait goes in `portrait.png`, and an optional reward illustration goes in `splash.png`. For example, `src/assets/characters/ye-shunguang/portrait.png` will appear on Ye Shunguang’s banner and cards. The game also supports WebP, AVIF, JPG, and JPEG. Restart the dev server if a newly added file does not appear.
+Add a character’s art in its ID folder with lowercase filenames. A portrait goes in `portrait.png`, and an optional reward illustration goes in `splash.png`. A transparent `portrait-cutout.png` takes priority over `portrait.png` on the banner and cards. The game also supports WebP, AVIF, JPG, and JPEG. Restart the dev server if a newly added file does not appear.
 
 See the [game design document](Pony%20Zone%20Zero%20-%20Game%20Design%20Document.docx) for the design and economy.
