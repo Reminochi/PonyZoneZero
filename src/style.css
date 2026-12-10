@@ -1166,6 +1166,15 @@ details[open] > .circle-button,
   aspect-ratio: 444 / 555;
 }
 
+.purchase-glint {
+  position: absolute;
+  inset: 7% 8% 27%;
+  border-radius: 12%;
+  background: linear-gradient(112deg, transparent 42%, #fff1ae75 50%, transparent 58%) 0 0 / 230% 100% no-repeat;
+  opacity: 0;
+  pointer-events: none;
+}
+
 #purchase-quantity {
   --quantity-track: linear-gradient(90deg, var(--yellow) var(--quantity-progress, 0%), #5d535d var(--quantity-progress, 0%));
   display: block;
@@ -1221,6 +1230,8 @@ details[open] > .circle-button,
   font-size: clamp(.73rem, var(--stage-unit), 1.05rem);
   text-align: center;
 }
+
+#exchange-status.exchange-success { color: var(--yellow); }
 
 .memory-frame {
   --yellow: #ffd653;

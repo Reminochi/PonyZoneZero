@@ -4,12 +4,16 @@ import { exchangeTickets, ticketPrice } from './profile.js'
 export function setupPlayerArea(updateProfile) {
   const renderCollection = setupCollection()
   const currency = document.querySelector('#header-polychromes')
+  const tapeBalance = document.querySelector('#tickets').closest('.wallet-pill')
   const quantity = document.querySelector('#purchase-quantity')
   const amountLabel = document.querySelector('#purchase-amount')
   const limitLabel = document.querySelector('#purchase-limit')
   const costLabel = document.querySelector('#purchase-cost')
   const buyButton = document.querySelector('#buy-tickets')
   const status = document.querySelector('#exchange-status')
+  const exchange = document.querySelector('#exchange')
+  const glint = exchange.querySelector('.purchase-glint')
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
   let profile
   let buying = false
 
@@ -42,6 +46,24 @@ export function setupPlayerArea(updateProfile) {
     renderCollection(profile)
   }
 
+  function animatePurchase() {
+    if (exchange.hidden || reducedMotion.matches) return
+
+    for (const element of [glint, tapeBalance, currency]) {
+      for (const animation of element.getAnimations()) animation.cancel()
+    }
+
+    glint.animate([
+      { opacity: 0, backgroundPosition: '100% 0' },
+      { opacity: 1, offset: .45 },
+      { opacity: 0, backgroundPosition: '0% 0' },
+    ], { duration: 540, easing: 'ease-out' })
+    tapeBalance.animate([{ boxShadow: '0 0 0 2px #ffe45c9e, 0 0 16px #ffe45c65', offset: .35 }], {
+      duration: 480, easing: 'ease-out',
+    })
+    currency.animate([{ opacity: .62 }, { opacity: 1 }], { duration: 250, easing: 'ease-out' })
+  }
+
   async function buy() {
     if (buyButton.disabled) return
     const amount = quantity.valueAsNumber
@@ -60,7 +82,9 @@ export function setupPlayerArea(updateProfile) {
       status.textContent = purchased
         ? `Bought ${count} ${amount === 1 ? 'tape' : 'tapes'}.`
         : 'Your Polychrome balance changed. Choose an available amount.'
+      status.classList.toggle('exchange-success', purchased)
       status.hidden = false
+      if (purchased) animatePurchase()
     } finally {
       buying = false
       syncPurchase()
