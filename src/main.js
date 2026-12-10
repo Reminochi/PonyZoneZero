@@ -1,5 +1,6 @@
 import { characterById, sssTargets } from './characters.js'
 import { bannerStorageKey, loadBannerSelection, saveBannerSelection } from './banner-storage.js'
+import { setupBasketCatch } from './basket-catch.js'
 import { setupBoostSelection } from './boost-selection.js'
 import { characterArt } from './character-art.js'
 import { setupDetails } from './details.js'
@@ -44,6 +45,7 @@ function showScreen() {
   if (requested && requested !== screen) history.replaceState(null, '', `#${screen}`)
   if (screen === stage.dataset.screen) return
   const previousScreen = document.getElementById(stage.dataset.screen)
+  if (previousScreen.id === 'basket-catch') basketCatch.pause()
   for (const details of previousScreen.querySelectorAll('details[open]')) details.open = false
   for (const dialog of previousScreen.querySelectorAll('dialog[open]')) dialog.close()
   for (const panel of screens) panel.hidden = panel.id !== screen
@@ -194,6 +196,7 @@ const renderPulls = setupPullPanel(getSelection, updateProfile, showPullScreen, 
 const renderPlayerArea = setupPlayerArea(updateProfile, sounds)
 setupMemoryMatch(updateProfile, sounds)
 const renderRoulette = setupRoulette(updateProfile, sounds)
+const basketCatch = setupBasketCatch(updateProfile, sounds)
 
 async function updateProfile(action) {
   let profile
@@ -210,6 +213,7 @@ async function updateProfile(action) {
   pullScreen = renderPulls(profile)
   renderPlayerArea(profile)
   renderRoulette(profile)
+  basketCatch.render(profile)
   details.render(profile)
   showScreen()
   return profile

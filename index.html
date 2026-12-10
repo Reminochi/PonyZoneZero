@@ -284,6 +284,7 @@
           <a class="game-button rail-button" href="#memory-match" aria-label="Polychromes — Memory Match">Polychromes</a>
           <a class="game-button rail-button" href="#exchange" aria-label="Encrypted Master Tape — Exchange" aria-current="page">Encrypted Master Tape</a>
           <a class="game-button rail-button" href="#roulette">Prize Roulette</a>
+          <a class="game-button rail-button" href="#basket-catch">Basket Catch</a>
         </nav>
         <div class="exchange-frame menu-frame">
           <div class="exchange-copy">
@@ -323,6 +324,7 @@
           <a class="game-button rail-button" href="#memory-match" aria-label="Polychromes — Memory Match" aria-current="page">Polychromes</a>
           <a class="game-button rail-button" href="#exchange" aria-label="Encrypted Master Tape — Exchange">Encrypted Master Tape</a>
           <a class="game-button rail-button" href="#roulette">Prize Roulette</a>
+          <a class="game-button rail-button" href="#basket-catch">Basket Catch</a>
         </nav>
         <div class="memory-frame menu-frame">
           <header class="memory-header">
@@ -360,6 +362,7 @@
           <a class="game-button rail-button" href="#memory-match" aria-label="Polychromes — Memory Match">Polychromes</a>
           <a class="game-button rail-button" href="#exchange" aria-label="Encrypted Master Tape — Exchange">Encrypted Master Tape</a>
           <a class="game-button rail-button" href="#roulette" aria-current="page">Prize Roulette</a>
+          <a class="game-button rail-button" href="#basket-catch">Basket Catch</a>
         </nav>
         <div class="roulette-frame menu-frame">
           <header class="roulette-header">
@@ -377,6 +380,44 @@
                 Spin <span class="roulette-cost"><span class="currency-icon currency-chrome" aria-hidden="true"></span><span id="roulette-cost"></span><span class="visually-hidden"> Polychromes</span></span>
               </button>
               <p id="roulette-availability" hidden></p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="screen menu-screen" id="basket-catch" aria-labelledby="basket-heading" hidden>
+        <nav class="side-menu shop-menu" aria-label="Shop">
+          <a class="game-button rail-button" href="#memory-match" aria-label="Polychromes — Memory Match">Polychromes</a>
+          <a class="game-button rail-button" href="#exchange" aria-label="Encrypted Master Tape — Exchange">Encrypted Master Tape</a>
+          <a class="game-button rail-button" href="#roulette">Prize Roulette</a>
+          <a class="game-button rail-button" href="#basket-catch" aria-current="page">Basket Catch</a>
+        </nav>
+        <div class="basket-frame menu-frame">
+          <header class="basket-header">
+            <h2 id="basket-heading" tabindex="-1"><span>Basket</span> Catch</h2>
+            <p>Catch prizes to earn Polychromes. Dodge the hazards.</p>
+          </header>
+          <div class="basket-board">
+            <div class="basket-field" id="basket-field" role="group" aria-label="Basket Catch playfield" aria-describedby="basket-controls-hint" tabindex="-1">
+              <div class="basket-item-layer" id="basket-items" aria-hidden="true"></div>
+              <span class="basket-player" id="basket-player" aria-hidden="true"></span>
+              <div class="basket-overlay" id="basket-overlay" hidden>
+                <p id="basket-status" role="status"></p>
+              </div>
+            </div>
+            <div class="basket-controls">
+              <dl class="basket-stats">
+                <div><dt>Score</dt><dd id="basket-score">0</dd></div>
+                <div><dt>Best</dt><dd id="basket-best">0</dd></div>
+                <div><dt>Time</dt><dd id="basket-time">30s</dd></div>
+                <div><dt>Lives</dt><dd id="basket-lives" aria-live="polite">3</dd></div>
+              </dl>
+              <ul class="basket-legend" role="list" aria-label="Falling items">
+                <li><span class="basket-icon currency-icon currency-chrome" aria-hidden="true"></span>Polychrome <strong>+10</strong></li>
+                <li><span class="basket-icon basket-gem" aria-hidden="true"></span>Strange Gem <strong>+50</strong></li>
+                <li><span class="basket-icon basket-hazard" aria-hidden="true">!</span>Hazard <strong>−1 life</strong></li>
+              </ul>
+              <button class="game-button accent" id="basket-action" type="button" disabled>Start</button>
+              <p id="basket-controls-hint">Move with ← →, A / D, or drag on the field.</p>
             </div>
           </div>
         </div>

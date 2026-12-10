@@ -15,6 +15,11 @@
   background: url("./assets/scenes/card-event-backdrop.png") center / cover no-repeat #0b1521;
 }
 
+.basket-field {
+  background: linear-gradient(#101324dc, #0c1823a6),
+    url("./assets/scenes/card-event-backdrop.png") center / cover no-repeat #111624;
+}
+
 .pull-intro {
   background: radial-gradient(ellipse at center, #08132195, #080a10f0 82%),
     url("./assets/scenes/card-event-backdrop.png") center / cover no-repeat #080a10;

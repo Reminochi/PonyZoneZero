@@ -227,6 +227,14 @@ export function rewardMemoryMatch() {
   })
 }
 
+export function rewardBasketCatch(score) {
+  return accessProfile(profile => {
+    profile.polychromes += score
+    profile.basketBest = Math.max(profile.basketBest ?? 0, score)
+    return true
+  })
+}
+
 export async function spinRoulette() {
   let prizeIndex
   const profile = await accessProfile(profile => {
