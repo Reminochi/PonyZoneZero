@@ -76,7 +76,8 @@ The game uses HTML, CSS, vanilla JavaScript, and Vite.
 | [`src/pulls.js`](src/pulls.js) | Pull odds, card pairs, and ten-pull resolution |
 | [`src/profile.js`](src/profile.js) | IndexedDB transactions for balances, collections, rewards, and pull history |
 | [`src/characters.js`](src/characters.js) | Character roster, ranks, attributes, and specialties |
-| [`src/assets/`](src/assets/) and [`bangboo/`](bangboo/) | Character art, backgrounds, interface sprites, sounds, fonts, and matching cards |
+| [`src/assets/`](src/assets/) | Character art, backgrounds, interface sprites, sounds, and fonts |
+| [`src/assets/bangboo/`](src/assets/bangboo/) | Bangboo portraits for Memory Match |
 | [`test/`](test/) | Tests for pull guarantees, roulette odds, Minesweeper rules, and Tic-Tac-Toe |
 
 Character art goes in `src/assets/characters/<id>/`. Use `portrait.png` and `splash.png`, or add a transparent `portrait-cutout.png` to give it priority over the default portrait. The artwork loader also supports WebP, AVIF, JPG, and JPEG.

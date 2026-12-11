@@ -1,6 +1,6 @@
 import { memoryReward, rewardMemoryMatch } from './profile.js'
 
-const bangbooArt = Object.values(import.meta.glob('../bangboo/*.png', {
+const bangbooArt = Object.values(import.meta.glob('./assets/bangboo/*.png', {
   eager: true,
   import: 'default',
   query: '?url',
