@@ -1,4 +1,5 @@
-import { resolvePulls } from './pulls.js'
+import { demoMode } from './game-mode.js'
+import { hardPity, resolvePulls } from './pulls.js'
 import { drawRoulettePrize, rouletteCost, roulettePrizes } from './roulette-prizes.js'
 import { minefields } from './minesweeper-board.js'
 import { ticTacToeRewards } from './tic-tac-toe-board.js'
@@ -7,12 +8,16 @@ const storeName = 'profiles'
 const historyStore = 'pullHistory'
 export const ticketPrice = 160
 export const memoryReward = 2400
+export const demoCurrency = { tickets: 100, polychromes: memoryReward }
+const startingCurrency = demoMode ? demoCurrency : { tickets: 10, polychromes: 0 }
+const demoGuarantee = { misses: hardPity - 1, guaranteedSSS: true }
+const databaseName = demoMode ? 'pony-zone-zero-demo' : 'pony-zone-zero'
 let database
 
 function openDatabase() {
   if (!database) {
     database = new Promise((resolve, reject) => {
-      const request = indexedDB.open('pony-zone-zero', 2)
+      const request = indexedDB.open(databaseName, 2)
       let blocked = false
       request.onupgradeneeded = ({ oldVersion }) => {
         if (oldVersion < 1) request.result.createObjectStore(storeName)
@@ -57,7 +62,8 @@ async function accessProfile(change, stores = [storeName]) {
     transaction.onabort = () => reject(transaction.error ?? new Error('Profile update aborted'))
     request.onsuccess = () => {
       profile = request.result ?? {
-        tickets: 10, polychromes: 0, progress: { misses: 0, guaranteedSSS: false },
+        ...startingCurrency,
+        progress: demoMode ? { ...demoGuarantee } : { misses: 0, guaranteedSSS: false },
         copies: {}, batchNumber: 0, pending: null,
       }
       profile.polychromes ??= 0
@@ -74,6 +80,23 @@ async function accessProfile(change, stores = [storeName]) {
 
 export function loadProfile() {
   return accessProfile()
+}
+
+export function addDemoCurrency() {
+  if (!demoMode) throw new Error('Demo tools require demo mode.')
+  return accessProfile(profile => {
+    profile.tickets += demoCurrency.tickets
+    profile.polychromes += demoCurrency.polychromes
+    return true
+  })
+}
+
+export function guaranteeDemoSSS() {
+  if (!demoMode) throw new Error('Demo tools require demo mode.')
+  return accessProfile(profile => {
+    profile.progress = { ...demoGuarantee }
+    return true
+  })
 }
 
 export function pullCost(profile, count) {

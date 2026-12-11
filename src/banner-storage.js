@@ -1,6 +1,7 @@
 import { sTargets, sssTargets } from './characters.js'
+import { demoMode } from './game-mode.js'
 
-export const bannerStorageKey = 'pony-zone-zero.banner.v1'
+export const bannerStorageKey = demoMode ? 'pony-zone-zero.demo.banner.v1' : 'pony-zone-zero.banner.v1'
 
 export function loadBannerSelection() {
   let saved

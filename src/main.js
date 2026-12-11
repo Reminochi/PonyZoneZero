@@ -3,6 +3,7 @@ import { bannerStorageKey, loadBannerSelection, saveBannerSelection } from './ba
 import { setupBasketCatch } from './basket-catch.js'
 import { setupBoostSelection } from './boost-selection.js'
 import { characterArt } from './character-art.js'
+import { setupDemoTools } from './demo-tools.js'
 import { setupDetails } from './details.js'
 import { setupGameSounds } from './game-sounds.js'
 import { setupMemoryMatch } from './memory-match.js'
@@ -204,6 +205,7 @@ function getSelection() {
 }
 
 const details = setupDetails(getSelection)
+setupDemoTools(updateProfile)
 const sounds = setupGameSounds(document.querySelector('#pull-sound'))
 setupSecretPull(sounds)
 const renderPulls = setupPullPanel(getSelection, updateProfile, showPullScreen, sounds)

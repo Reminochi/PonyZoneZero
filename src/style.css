@@ -654,7 +654,7 @@ details[open] > .circle-button,
 .pull-button:is(:disabled, [data-unaffordable]) .currency-icon { opacity: .72; }
 .pull-button[data-unaffordable]:focus-visible { outline: 2px solid #ffe540; outline-offset: 3px; }
 
-.pull-payment {
+.pull-payment, .demo-tools {
   position: fixed;
   width: min(460px, calc(100% - 28px));
   max-height: calc(100dvh - 28px);
@@ -666,9 +666,9 @@ details[open] > .circle-button,
   box-shadow: 0 12px 40px #000a;
 }
 
-.pull-payment::backdrop, .collection-splash::backdrop { background: #000b; }
+.pull-payment::backdrop, .demo-tools::backdrop, .collection-splash::backdrop { background: #000b; }
 
-.pull-payment h2 {
+.pull-payment h2, .demo-tools h2 {
   color: var(--yellow);
   font-size: clamp(1.35rem, 5.8vw, 2rem);
   line-height: 1.13;
@@ -718,6 +718,18 @@ details[open] > .circle-button,
 }
 
 .pull-payment-actions .game-button { min-height: 42px; font-size: clamp(.84rem, 3.8vw, 1.12rem); }
+
+.demo-trigger {
+  min-height: 42px;
+  margin-top: .65rem;
+  border-color: #7d6b43;
+  color: var(--yellow);
+}
+
+.demo-tools-header { display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
+.demo-tools p { margin-top: .65rem; color: var(--muted); font-size: .9rem; }
+.demo-tools-actions { display: grid; gap: .55rem; margin-top: 1rem; }
+.demo-tools .game-button { min-height: 44px; font-size: clamp(.82rem, 3.6vw, 1.04rem); }
 
 .pull-intro, .secret-pull {
   position: fixed;

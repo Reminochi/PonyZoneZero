@@ -52,6 +52,7 @@
         <div class="banner-heading">
           <h1 id="banner-title" tabindex="-1">Hollow Harmony</h1>
           <p>Rate up for selected <strong class="rank-text" data-rank="SSS">SSS-Rank</strong><br> and <strong class="rank-text" data-rank="S">S-Rank</strong> Characters!</p>
+          <button class="game-button demo-trigger" id="open-demo-tools" type="button" aria-haspopup="dialog" hidden>Demo Tools</button>
         </div>
         <div class="banner-portrait">
           <img id="target-portrait" alt="" hidden>
@@ -113,6 +114,21 @@
           </div>
           <p id="pull-feedback" class="visually-hidden" role="status"></p>
         </footer>
+
+        <dialog class="demo-tools" id="demo-tools" aria-labelledby="demo-tools-heading" aria-describedby="demo-tools-description">
+          <header class="demo-tools-header">
+            <h2 id="demo-tools-heading">Demo Tools</h2>
+            <form method="dialog">
+              <button class="game-button" type="submit" autofocus>Close</button>
+            </form>
+          </header>
+          <p id="demo-tools-description">Changes apply to this demo save.</p>
+          <div class="demo-tools-actions">
+            <button class="game-button" id="demo-add-currency" type="button">Add Demo Currency</button>
+            <button class="game-button accent" id="demo-guarantee-sss" type="button">Guarantee Next SSS</button>
+          </div>
+          <p id="demo-tools-status" role="status" hidden></p>
+        </dialog>
 
         <dialog class="pull-payment" id="pull-payment" aria-labelledby="pull-payment-heading" aria-describedby="pull-payment-description pull-payment-costs">
           <h2 id="pull-payment-heading">Use Polychromes?</h2>

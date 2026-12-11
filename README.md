@@ -15,6 +15,12 @@ npm run dev
 
 Open the local address printed by Vite. Use `npm test` to run the tests. To check the production build locally, run `npm run build` followed by `npm run preview`.
 
+### Class demo
+
+Add `?demo=1` to the game URL. With Vite's default port, open [Demo mode](http://localhost:5173/?demo=1).
+
+A fresh demo save starts with 100 Tapes and 2,400 Polychromes. The first pull opens a guaranteed SSS card event for the featured pony. Use **Demo Tools** on the banner to add another 100 Tapes and 2,400 Polychromes or guarantee an SSS on the next pull. The demo has its own balances, collection, pull history, and banner selections. Use the regular game URL to open your regular save.
+
 ## Signal Search
 
 1. Use the banner arrows to choose your featured SSS pony. Open the three-dot menu and select two different S-Rank ponies to boost.
