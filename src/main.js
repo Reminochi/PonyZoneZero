@@ -42,12 +42,19 @@ let boostIds
 let pullScreen
 
 function showScreen() {
-  const requested = location.hash.slice(1)
+  const arcadeExchange = location.hash === '#arcade-exchange'
+  const requested = arcadeExchange ? 'exchange' : location.hash.slice(1)
   if (pullScreens.includes(requested) && pullScreen === undefined) return
   const screen = pullScreens.includes(requested)
     ? pullScreen ?? 'signal-search'
     : screens.find(panel => panel.id === requested)?.id ?? 'signal-search'
   if (requested && requested !== screen) history.replaceState(null, '', `#${screen}`)
+  const returnToArcade = arcadeExchange || arcadeGames.has(screen)
+  const backHash = returnToArcade ? '#arcade' : '#signal-search'
+  if (backLink.hash !== backHash) {
+    backLink.href = backHash
+    backLink.firstElementChild.textContent = returnToArcade ? 'Arcade' : 'Signal Search'
+  }
   if (screen === stage.dataset.screen) return
   const previousScreen = document.getElementById(stage.dataset.screen)
   if (previousScreen.id === 'basket-catch') basketCatch.pause()
@@ -55,9 +62,6 @@ function showScreen() {
   for (const dialog of previousScreen.querySelectorAll('dialog[open]')) dialog.close()
   for (const panel of screens) panel.hidden = panel.id !== screen
   stage.dataset.screen = screen
-  const returnToArcade = arcadeGames.has(screen)
-  backLink.href = returnToArcade ? '#arcade' : '#signal-search'
-  backLink.firstElementChild.textContent = returnToArcade ? 'Arcade' : 'Signal Search'
   if (screen === 'pull-details') details.open()
   if (screen === 'boost-selection') openBoostSelection(boostIds)
   if (screen === 'signal-search' && previousScreen.id === 'boost-selection') {

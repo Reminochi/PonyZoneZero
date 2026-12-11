@@ -203,11 +203,12 @@ details[open] > .circle-button,
 .wallet { display: flex; align-items: center; gap: calc(.52 * var(--stage-unit)); }
 
 .wallet-pill {
+  --wallet-width: clamp(74px, calc(11.55 * var(--stage-unit)), 224px);
   display: flex;
   align-items: center;
   justify-content: end;
   gap: .3em;
-  width: clamp(74px, calc(11.55 * var(--stage-unit)), 224px);
+  width: var(--wallet-width);
   min-height: clamp(29px, calc(3.24 * var(--stage-unit)), 63px);
   padding: 0 .16em 0 .45em;
   border: clamp(2px, calc(.17 * var(--stage-unit)), 3px) solid #2e2b2e;
@@ -2688,6 +2689,7 @@ details[open] > .circle-button,
   .game-header { position: relative; height: auto; min-height: 52px; padding: 7px 3%; }
   .menu-collection { width: clamp(126px, 43cqw, 226px); }
   .wallet { gap: 4px; }
+  .wallet-pill { width: max-content; min-width: var(--wallet-width); max-width: min(30cqw, 224px); }
 
   #signal-search {
     display: grid;
@@ -2806,16 +2808,27 @@ details[open] > .circle-button,
   .boost-slots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .boost-roster { max-height: min(46dvh, 24rem); }
 
-  .collection-frame { grid-template-columns: 33px minmax(0, 1fr) 33px; grid-template-rows: auto auto auto; gap: 8px 4px; }
+  .collection-frame { grid-template-columns: 44px minmax(0, 1fr) 44px; grid-template-rows: auto auto auto; gap: 8px; }
   .collection-status { gap: 6px; }
-  .collection-list { width: 100%; height: auto; min-height: 150px; gap: 8px; }
+  .collection-status .status-pill, .collection-splash-header .game-button { min-height: 44px; }
+  .collection-list, #collection-empty { grid-area: 2 / 1 / auto / -1; }
+  .collection-list { width: min(100%, 540px); height: auto; min-height: 150px; gap: 8px; }
   .collection-list > .pony-card { width: 100%; height: auto; aspect-ratio: 3 / 4; }
   .collection-list > .pony-card:only-child { width: calc(50% - 4px); }
-  .collection-list .card-status { padding: .28em .32em; font-size: clamp(.55rem, 2.3cqw, .72rem); }
-  .collection-arrow { width: 32px; min-height: 32px; }
-  .collection-summary { padding-inline: 8px; }
+  .collection-list .card-status { padding: .28em .4em; font-size: clamp(.61rem, 2.65cqw, .82rem); }
+  #collection-previous { grid-area: 3 / 1; }
+  #collection-next { grid-area: 3 / 3; }
+  .collection-arrow { width: 44px; min-height: 44px; }
+  .collection-summary {
+    grid-area: 3 / 2;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .25em 1em;
+    padding-inline: 0;
+  }
   .card-caption strong { font-size: clamp(.66rem, 3.4cqw, 1.32rem); }
   .card-caption > span { font-size: clamp(.6rem, 2.65cqw, .92rem); }
+  .collection-list .card-caption strong { font-size: clamp(.78rem, 3.6cqw, 1.32rem); }
 
   .exchange-frame { gap: 9px; padding: 14px 10px; }
   .exchange-copy h2 { font-size: clamp(1.2rem, 6.3cqw, 2.6rem); }
@@ -2887,7 +2900,11 @@ details[open] > .circle-button,
   .reveal-screen { align-content: center; grid-template-rows: auto auto auto; gap: 16px; padding-block: 24px; }
   .event-cards { width: min(92%, 550px); height: auto; gap: 10px; }
   .event-cards > .pony-card { width: 100%; height: auto; }
-  .reveal-actions .game-button, .reward-toolbar .game-button { min-width: 110px; min-height: 40px; }
+  .event-cards .pony-face { container-type: inline-size; }
+  .event-cards .card-caption { padding-inline: 3cqw; }
+  .event-cards .card-caption strong { font-size: clamp(.625rem, 10cqw, 1.32rem); }
+  .event-cards .card-caption > span { font-size: clamp(.56rem, 7.5cqw, .92rem); }
+  .reveal-actions .game-button, .reward-toolbar .game-button { min-width: 110px; min-height: 44px; }
 
   .results { display: flex; flex-direction: column; }
   .featured-reward {
@@ -2906,9 +2923,22 @@ details[open] > .circle-button,
   .featured-reward img { position: static; width: 100%; height: auto; mask-image: none; }
   .featured-caption { width: min(100%, 440px); align-self: center; }
   .results-panel { flex: 1; }
-  .results-summary .reward-toolbar { padding-block: .65rem; }
+  .results-summary .reward-toolbar { position: sticky; bottom: 0; z-index: 3; padding-block: .65rem; }
   .reward-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); width: min(100%, 810px); }
   .reward-grid:has(> :only-child) { width: min(100%, 360px); }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .reveal-screen {
+    flex: none;
+    height: 100dvh;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: clamp(6px, 2.4dvh, 16px);
+    padding-block: clamp(8px, 3dvh, 16px);
+  }
+
+  .event-cards { width: min(92%, 112dvh, 550px); height: 100%; }
+  .event-cards > .pony-card { width: auto; height: 100%; }
 }
 
 @media (max-width: 520px) {
