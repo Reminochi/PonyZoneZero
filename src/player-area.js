@@ -3,8 +3,11 @@ import { exchangeTickets, ticketPrice } from './profile.js'
 
 export function setupPlayerArea(updateProfile, sounds) {
   const renderCollection = setupCollection()
-  const currency = document.querySelector('#header-polychromes')
-  const tapeBalance = document.querySelector('#tickets').closest('.wallet-pill')
+  const wallet = document.querySelector('.wallet')
+  const balanceLabels = {
+    polychromes: wallet.querySelector('#header-polychromes'),
+    tickets: wallet.querySelector('#tickets'),
+  }
   const quantity = document.querySelector('#purchase-quantity')
   const amountLabel = document.querySelector('#purchase-amount')
   const limitLabel = document.querySelector('#purchase-limit')
@@ -40,28 +43,29 @@ export function setupPlayerArea(updateProfile, sounds) {
   }
 
   function render(savedProfile) {
+    for (const [key, label] of Object.entries(balanceLabels)) {
+      const value = savedProfile[key]
+      const previous = profile?.[key]
+      if (previous === value) continue
+
+      label.textContent = value.toLocaleString('en')
+      if (previous !== undefined && !reducedMotion.matches) {
+        label.closest('.wallet-pill').dataset.balanceChange = value > previous ? 'gain' : 'spend'
+      }
+    }
     profile = savedProfile
-    currency.textContent = profile.polychromes.toLocaleString('en')
     syncPurchase()
     renderCollection(profile)
   }
 
   function animatePurchase() {
     if (reducedMotion.matches) return
-
-    for (const element of [glint, tapeBalance, currency]) {
-      for (const animation of element.getAnimations()) animation.cancel()
-    }
-
+    for (const animation of glint.getAnimations()) animation.cancel()
     glint.animate([
       { opacity: 0, backgroundPosition: '100% 0' },
       { opacity: 1, offset: .45 },
       { opacity: 0, backgroundPosition: '0% 0' },
     ], { duration: 540, easing: 'ease-out' })
-    tapeBalance.animate([{ boxShadow: '0 0 0 2px #ffe45c9e, 0 0 16px #ffe45c65', offset: .35 }], {
-      duration: 480, easing: 'ease-out',
-    })
-    currency.animate([{ opacity: .62 }, { opacity: 1 }], { duration: 250, easing: 'ease-out' })
   }
 
   async function buy() {
@@ -97,6 +101,13 @@ export function setupPlayerArea(updateProfile, sounds) {
 
   document.querySelector('#unit-price').textContent = `×${ticketPrice}`
   document.querySelector('#ticket-rate').setAttribute('aria-label', `1 tape costs ${ticketPrice} Polychromes`)
+  wallet.addEventListener('animationend', ({ animationName, target }) => {
+    if (animationName === 'wallet-balance-change') target.removeAttribute('data-balance-change')
+  })
+  reducedMotion.addEventListener('change', ({ matches }) => {
+    if (!matches) return
+    for (const pill of wallet.querySelectorAll('[data-balance-change]')) pill.removeAttribute('data-balance-change')
+  })
   quantity.addEventListener('input', syncPurchase)
   buyButton.addEventListener('click', buy)
   syncPurchase()

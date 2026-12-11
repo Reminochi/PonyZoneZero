@@ -174,7 +174,6 @@ export function setupPullPanel(getSelection, updateProfile, showPullScreen, soun
     profile = savedProfile
     const { pending, reveal, batchNumber } = profile
     const hiddenEvent = unrevealedPulls(profile).some(result => result.cards)
-    document.querySelector('#tickets').textContent = profile.tickets
     document.querySelector('#event-counter').textContent = hiddenEvent ? '…' : hardPity - profile.progress.misses
     document.querySelector('#guarantee').hidden = hiddenEvent || !profile.progress.guaranteedSSS
     for (const [button, count] of pullButtons) {

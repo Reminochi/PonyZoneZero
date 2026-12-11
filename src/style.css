@@ -241,6 +241,38 @@ details[open] > .circle-button,
   content: "…";
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .wallet-pill[data-balance-change] { animation: wallet-balance-change .5s ease-out; }
+
+  .wallet-pill[data-balance-change="gain"] {
+    --balance-rim: #efc56e;
+    --balance-fill: #3a2b19;
+    --balance-glow: #ffd27365;
+    --balance-text: #fff0b1;
+  }
+
+  .wallet-pill[data-balance-change="spend"] {
+    --balance-rim: #9cadca;
+    --balance-fill: #1d2230;
+    --balance-glow: #adc8f24d;
+    --balance-text: #e1ebff;
+  }
+
+  .game-stage:has(#pull-intro[open]) .wallet-pill,
+  .game-stage[data-screen="roulette"]:has(#roulette[data-spinning]) .wallet-pill:has(#header-polychromes) {
+    animation-play-state: paused;
+  }
+
+  @keyframes wallet-balance-change {
+    28% {
+      border-color: var(--balance-rim);
+      background-color: var(--balance-fill);
+      box-shadow: 0 0 14px var(--balance-glow);
+      color: var(--balance-text);
+    }
+  }
+}
+
 .banner-heading {
   position: absolute;
   top: 19.44%;
