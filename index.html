@@ -4,8 +4,25 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Pony Zone Zero</title>
+    <link rel="stylesheet" href="/src/site-intro.css">
+    <script>
+      if ((!location.hash || location.hash === '#signal-search') &&
+        matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        document.documentElement.setAttribute('data-site-opening', '')
+      }
+    </script>
   </head>
   <body>
+    <dialog class="site-intro" id="site-intro" aria-label="Opening animation">
+      <div class="site-intro-fog" aria-hidden="true">
+        <span class="fog-bank fog-left"></span>
+        <span class="fog-bank fog-right"></span>
+        <span class="fog-bank fog-low"></span>
+      </div>
+      <form method="dialog" class="site-intro-actions">
+        <button class="game-button" type="submit" aria-label="Skip opening animation">Skip</button>
+      </form>
+    </dialog>
     <main class="game-stage" data-screen="signal-search">
       <header class="game-header">
         <a class="game-button banner-menu-button menu-collection" href="#collection">

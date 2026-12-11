@@ -13,6 +13,7 @@ import { loadProfile } from './profile.js'
 import { setupPullPanel } from './pull-panel.js'
 import { setupRoulette } from './roulette.js'
 import { setupSecretPull } from './secret-pull.js'
+import { playSiteIntro } from './site-intro.js'
 import { setupTicTacToe } from './tic-tac-toe.js'
 import './design.css'
 import './style.css'
@@ -238,4 +239,5 @@ async function updateProfile(action) {
 window.addEventListener('focus', () => updateProfile(loadProfile))
 window.addEventListener('hashchange', showScreen)
 showScreen()
+playSiteIntro(portrait)
 updateProfile(loadProfile)
